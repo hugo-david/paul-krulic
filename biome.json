@@ -13,6 +13,12 @@
 			"style": {
 				"noNonNullAssertion": "off"
 			},
+			"suspicious": {
+				"noUnknownAtRules": {
+					"level": "info",
+					"options": {}
+				}
+			},
 			"correctness": {
 				"noUnusedVariables": {
 					"level": "warn",

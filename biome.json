@@ -18,6 +18,11 @@
 					"level": "warn",
 					"fix": "none",
 					"options": {}
+				},
+				"noUnusedImports": {
+					"level": "warn",
+					"fix": "safe",
+					"options": {}
 				}
 			}
 		}

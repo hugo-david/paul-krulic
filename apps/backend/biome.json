@@ -3,7 +3,7 @@
 	"root": false,
 	"extends": "//",
 	"formatter": {
-		"enabled": false
+		"enabled": true
 	},
 	"linter": {
 		"domains": {

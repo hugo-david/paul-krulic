@@ -15,9 +15,12 @@
 			},
 			"suspicious": {
 				"noUnknownAtRules": {
-					"level": "info",
+					"level": "warn",
 					"options": {}
 				}
+			},
+			"complexity": {
+				"noBannedTypes": "warn"
 			},
 			"correctness": {
 				"noUnusedVariables": {

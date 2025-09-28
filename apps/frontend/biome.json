@@ -3,12 +3,13 @@
   "root": false,
   "extends": "//",
   "formatter": {
-    "enabled": false
+    "enabled": true
   },
-"linter": {
+  "linter": {
   "domains": {
 			"react": "recommended",
 			"next": "recommended"
 		}
 }
 }
+  

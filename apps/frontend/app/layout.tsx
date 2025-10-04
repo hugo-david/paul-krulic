@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Overpass_Mono } from "next/font/google";
+import { Navbar } from "@/components/layout/navbar";
 import { SidebarIndex } from "@/components/layout/sidebar";
 
 const overpassMono = Overpass_Mono({
@@ -20,8 +21,9 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body
-				className={`${overpassMono.variable} antialiased grid grid-cols-[auto_1fr]`}
+				className={`${overpassMono.variable} antialiased md:grid md:grid-cols-[auto_1fr]`}
 			>
+				<Navbar />
 				<SidebarIndex />
 				<main className="flex min-w-0">{children}</main>
 			</body>

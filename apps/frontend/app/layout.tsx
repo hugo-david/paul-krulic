@@ -1,25 +1,25 @@
-import type { Metadata } from "next"
-import "./globals.css"
-import { Overpass, Overpass_Mono } from "next/font/google"
+import type { Metadata } from "next";
+import "./globals.css";
+import { Overpass, Overpass_Mono } from "next/font/google";
 
 const overpass = Overpass({
 	variable: "--font-geist-sans",
 	subsets: ["latin"],
-})
+});
 
 const overpassMono = Overpass_Mono({
 	variable: "--font-geist-mono",
 	subsets: ["latin"],
-})
+});
 
 export const metadata: Metadata = {
 	title: "Paul Krulic",
-}
+};
 
 export default function RootLayout({
 	children,
 }: Readonly<{
-	children: React.ReactNode
+	children: React.ReactNode;
 }>) {
 	return (
 		<html lang="en">
@@ -29,5 +29,5 @@ export default function RootLayout({
 				{children}
 			</body>
 		</html>
-	)
+	);
 }

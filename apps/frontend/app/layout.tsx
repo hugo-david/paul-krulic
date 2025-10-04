@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Overpass, Overpass_Mono } from "next/font/google";
+import { Overpass_Mono } from "next/font/google";
 import { SidebarIndex } from "@/components/layout/sidebar";
 
-const overpass = Overpass({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
-});
-
 const overpassMono = Overpass_Mono({
-	variable: "--font-geist-mono",
+	variable: "--font-overpass-mono",
 	subsets: ["latin"],
 });
 
@@ -25,7 +20,7 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body
-				className={`${overpass.variable} ${overpassMono.variable} antialiased grid grid-cols-[auto_1fr]`}
+				className={`${overpassMono.variable} antialiased grid grid-cols-[auto_1fr]`}
 			>
 				<SidebarIndex />
 				<main className="flex min-w-0">{children}</main>

@@ -19,9 +19,7 @@
 	},
 	"pnpm": {
 		"overrides": {
-			"esbuild": "0.25.10",
-			"@types/react": "^19.1.14",
-			"@types/react-dom": "^19.1.14"
+			"esbuild": "0.25.10"
 		}
 	}
 }

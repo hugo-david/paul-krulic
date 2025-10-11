@@ -16,8 +16,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
 	render: () => (
 		<Collapsible className="w-48">
-			<Collapsible.Trigger className={"group flex items-center"}>
-				<ArrowRight className="mr-2 h-4 w-4 transition-all ease-out group-data-[panel-open]:rotate-90" />
+			<Collapsible.Trigger className={"group flex items-center gap-1"}>
+				<ArrowRight className="w-4 transition-all ease-out group-data-[panel-open]:rotate-90" />
 				Open
 			</Collapsible.Trigger>
 			<Collapsible.Content>

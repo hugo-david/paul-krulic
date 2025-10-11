@@ -23,13 +23,13 @@ export const Default: Story = {
 			<Collapsible.Content>
 				<a
 					href="/"
-					className="text-secondary-500 hover:text-black transition-colors text-base"
+					className="text-secondary-500 transition-colors hover:text-black"
 				>
 					Projet 1 - titre lorem ipsum
 				</a>
 				<a
 					href="/"
-					className="text-secondary-500 hover:text-black transition-colors text-base"
+					className="text-secondary-500 transition-colors hover:text-black"
 				>
 					Projet 2 - titre lorem ipsum
 				</a>

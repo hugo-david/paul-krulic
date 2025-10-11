@@ -9,7 +9,7 @@ export function SidebarIndex() {
 	const works = ["Projet 1", "Projet 2", "Projet 3", "Projet 4", "Projet 5"];
 
 	return (
-		<nav className="hidden md:grid sticky w-64 min-h-screen py-14">
+		<nav className="sticky hidden min-h-screen w-64 py-14 md:grid">
 			<div className="flex flex-col items-center">
 				<div className="flex flex-col gap-7">
 					<Link href="/">
@@ -17,7 +17,7 @@ export function SidebarIndex() {
 					</Link>
 					<div className="flex flex-col gap-1.5">
 						<Collapsible className="w-full">
-							<Collapsible.Trigger className="text-base font-medium cursor-pointer">
+							<Collapsible.Trigger className="cursor-pointer font-medium">
 								Works
 							</Collapsible.Trigger>
 							<Collapsible.Content>
@@ -25,7 +25,7 @@ export function SidebarIndex() {
 									<Link
 										key={work}
 										href={`/works/${work.toLowerCase().replace(" ", "-")}`}
-										className="text-xs hover:underline text-secondary-500"
+										className="text-secondary-500 text-xs hover:underline"
 									>
 										{work}
 									</Link>
@@ -33,7 +33,7 @@ export function SidebarIndex() {
 								{works.length >= 5 && (
 									<Link
 										href="/works"
-										className="text-xs underline text-secondary-500 mt-1"
+										className="mt-1 text-secondary-500 text-xs underline"
 									>
 										Voir plus
 									</Link>

@@ -13,6 +13,13 @@
 			"style": {
 				"noNonNullAssertion": "off"
 			},
+			"nursery": {
+				"useSortedClasses": {
+					"level": "info",
+					"fix": "safe",
+					"options": {}
+				}
+			},
 			"suspicious": {
 				"noUnknownAtRules": {
 					"level": "info",

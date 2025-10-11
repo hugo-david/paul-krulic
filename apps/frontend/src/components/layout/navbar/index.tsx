@@ -55,9 +55,9 @@ export function Navbar() {
 	}, [isOpen]);
 
 	return (
-		<nav ref={navRef} className="sticky top-0 z-50 md:hidden w-full bg-white">
+		<nav ref={navRef} className="sticky top-0 z-50 w-full bg-white md:hidden">
 			<div
-				className="h-18 flex items-center justify-between px-5"
+				className="flex h-18 items-center justify-between px-5"
 				style={{ borderBottom: "0.5px solid" }}
 			>
 				<Link href="/">
@@ -69,18 +69,18 @@ export function Navbar() {
 					size="icon-md"
 					onClick={() => setIsOpen(!isOpen)}
 				>
-					<MenuIcon className="w-6 h-6" />
+					<MenuIcon className="h-6 w-6" />
 				</Button>
 			</div>
 
 			<div
 				className={cn(
-					"absolute left-0 right-0 w-full bg-white overflow-hidden transition-all duration-200 ease-in-out md:hidden",
+					"absolute right-0 left-0 w-full overflow-hidden bg-white transition-all duration-200 ease-in-out md:hidden",
 					isOpen ? "max-h-screen" : "max-h-0",
 				)}
 				style={{ borderTop: "0.5px solid" }}
 			>
-				<ul className="flex flex-col p-4 gap-2 font-medium">
+				<ul className="flex flex-col gap-2 p-4 font-medium">
 					{path.map((path) => (
 						<li key={path.name}>
 							<Link

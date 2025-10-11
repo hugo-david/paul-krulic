@@ -31,7 +31,7 @@ export function Collapsible({
 	return (
 		<CollapsibleContext.Provider value={{ isOpen }}>
 			<BaseUICollapsible.Root
-				className={"flex items-center w-full justify-center text-primary-500"}
+				className={"flex w-full items-center justify-center text-primary-500"}
 				onOpenChange={handleOpenChange}
 				{...props}
 			>

@@ -15,7 +15,7 @@
 			},
 			"suspicious": {
 				"noUnknownAtRules": {
-					"level": "warn",
+					"level": "info",
 					"options": {}
 				}
 			},
@@ -30,7 +30,7 @@
 				},
 				"noUnusedImports": {
 					"level": "warn",
-					"fix": "safe",
+					"fix": "none",
 					"options": {}
 				}
 			}

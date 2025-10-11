@@ -3,7 +3,7 @@
 import { MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/src/utils/cn";
 
@@ -36,9 +36,26 @@ const path = [
 
 export function Navbar() {
 	const [isOpen, setIsOpen] = useState(false);
+	const navRef = useRef<HTMLElement>(null);
+
+	useEffect(() => {
+		const handleClickOutside = (event: MouseEvent) => {
+			if (navRef.current && !navRef.current.contains(event.target as Node)) {
+				setIsOpen(false);
+			}
+		};
+
+		if (isOpen) {
+			document.addEventListener("mousedown", handleClickOutside);
+		}
+
+		return () => {
+			document.removeEventListener("mousedown", handleClickOutside);
+		};
+	}, [isOpen]);
 
 	return (
-		<nav className="sticky top-0 z-50 md:hidden w-full bg-white">
+		<nav ref={navRef} className="sticky top-0 z-50 md:hidden w-full bg-white">
 			<div
 				className="h-18 flex items-center justify-between px-5"
 				style={{ borderBottom: "0.5px solid" }}

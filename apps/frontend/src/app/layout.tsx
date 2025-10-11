@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import "./globals.css";
 import { Overpass_Mono } from "next/font/google";
-import { Navbar } from "@/components/layout/navbar";
-import { SidebarIndex } from "@/components/layout/sidebar";
+import { Navbar } from "@/src/components/layout/navbar";
+import { SidebarIndex } from "@/src/components/layout/sidebar";
+import "@/assets/styles/globals.css";
 
 const overpassMono = Overpass_Mono({
 	variable: "--font-overpass-mono",

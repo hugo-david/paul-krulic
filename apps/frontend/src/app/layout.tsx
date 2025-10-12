@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Overpass_Mono } from "next/font/google";
+import { Providers } from "@/providers/index";
 import { Navbar } from "@/src/components/layout/navbar";
 import { SidebarIndex } from "@/src/components/layout/sidebar";
 import "@/assets/styles/globals.css";
@@ -25,7 +26,9 @@ export default function RootLayout({
 			>
 				<Navbar />
 				<SidebarIndex />
-				<main className="flex min-w-0">{children}</main>
+				<Providers>
+					<main className="flex min-w-0">{children}</main>
+				</Providers>
 			</body>
 		</html>
 	);

@@ -1,42 +1,42 @@
 {
-  "name": "@paul-krulic/backend",
-  "version": "0.1.0",
-  "private": true,
-  "description": "A Strapi application",
-  "scripts": {
-    "build": "strapi build",
-    "console": "strapi console",
-    "deploy": "strapi deploy",
-    "dev": "strapi develop",
-    "develop": "strapi develop",
-    "start": "strapi start",
-    "strapi": "strapi",
-    "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry",
-    "docker-compose": "docker compose up"
-  },
-  "dependencies": {
-    "@strapi/plugin-cloud": "5.24.1",
-    "@strapi/plugin-users-permissions": "5.24.1",
-    "@strapi/strapi": "5.24.1",
-    "pg": "8.8.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
-    "styled-components": "^6.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "typescript": "^5"
-  },
-  "engines": {
-    "node": ">=18.0.0",
-    "npm": ">=6.0.0"
-  },
-  "strapi": {
-    "uuid": "0216d7c3-c847-4215-999b-c9ede57e2a5b",
-    "installId": "cee97a72925f6bd099fedb2d3ab6f8622d655880e4a0b0fddfad1fd066b87cac"
-  }
+	"name": "@paul-krulic/backend",
+	"version": "0.1.0",
+	"private": true,
+	"description": "A Strapi application",
+	"scripts": {
+		"build": "strapi build",
+		"console": "strapi console",
+		"deploy": "strapi deploy",
+		"dev": "strapi develop",
+		"develop": "strapi develop",
+		"start": "strapi start",
+		"strapi": "strapi",
+		"upgrade": "npx @strapi/upgrade latest",
+		"upgrade:dry": "npx @strapi/upgrade latest --dry",
+		"docker-compose": "docker compose up"
+	},
+	"dependencies": {
+		"@strapi/plugin-cloud": "5.24.1",
+		"@strapi/plugin-users-permissions": "5.24.1",
+		"@strapi/strapi": "5.24.1",
+		"pg": "8.8.0",
+		"react": "^18.0.0",
+		"react-dom": "^18.0.0",
+		"react-router-dom": "^6.0.0",
+		"styled-components": "^6.0.0"
+	},
+	"devDependencies": {
+		"@types/node": "^20",
+		"@types/react": "^18",
+		"@types/react-dom": "^18",
+		"typescript": "^5"
+	},
+	"engines": {
+		"node": ">=18.0.0",
+		"npm": ">=6.0.0"
+	},
+	"strapi": {
+		"uuid": "0216d7c3-c847-4215-999b-c9ede57e2a5b",
+		"installId": "cee97a72925f6bd099fedb2d3ab6f8622d655880e4a0b0fddfad1fd066b87cac"
+	}
 }

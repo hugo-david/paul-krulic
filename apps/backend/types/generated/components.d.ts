@@ -1,5 +1,20 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface SectionTextBiography extends Struct.ComponentSchema {
+  collectionName: 'components_section_text_biographies';
+  info: {
+    displayName: 'Text Biography';
+    icon: 'user';
+  };
+  attributes: {
+    content: Schema.Attribute.RichText & Schema.Attribute.Required;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.DefaultTo<'Biographie'>;
+  };
+}
+
 export interface SectionTextImage extends Struct.ComponentSchema {
   collectionName: 'components_section_text_images';
   info: {
@@ -30,6 +45,7 @@ export interface SectionTextOnly extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'section.text-biography': SectionTextBiography;
       'section.text-image': SectionTextImage;
       'section.text-only': SectionTextOnly;
     }

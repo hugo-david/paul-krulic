@@ -20,15 +20,15 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
+		<html lang="en" suppressHydrationWarning>
 			<body
 				className={`${overpassMono.variable} antialiased md:grid md:grid-cols-[auto_1fr]`}
 			>
 				<Navbar />
 				<SidebarIndex />
-				<Providers>
-					<main className="flex min-w-0">{children}</main>
-				</Providers>
+				<main className="px-3 md:pr-6">
+					<Providers>{children}</Providers>
+				</main>
 			</body>
 		</html>
 	);

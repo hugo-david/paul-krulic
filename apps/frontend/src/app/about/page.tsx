@@ -1,15 +1,24 @@
-"use client";
-
-import { useQuery } from "@tanstack/react-query";
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { AboutCoverImage } from "@/src/features/about/components/cover-image";
+import { AboutPageSections } from "@/src/features/about/components/sections";
+import { getQueryClient } from "@/src/libs/tanstack-query";
+import { aboutApi } from "@/src/queries/about-api";
 import { aboutQueries } from "@/src/queries/about-query";
 
-export default function AboutPage() {
-	const { data } = useQuery(aboutQueries.list());
-	console.log(data);
+export default async function AboutPage() {
+	const client = getQueryClient();
+
+	await client.prefetchQuery({
+		queryKey: aboutQueries.list().queryKey,
+		queryFn: async () => aboutApi.list(),
+	});
+
 	return (
-		<div>
-			<h1>About</h1>
-			<p>This is the about page.</p>
-		</div>
+		<HydrationBoundary state={dehydrate(client)}>
+			<div className="w-full space-y-8">
+				<AboutCoverImage />
+				<AboutPageSections />
+			</div>
+		</HydrationBoundary>
 	);
 }

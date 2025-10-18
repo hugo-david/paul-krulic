@@ -17,7 +17,7 @@
       "unique": false
     },
     "content": {
-      "type": "blocks",
+      "type": "richtext",
       "required": true
     },
     "description": {

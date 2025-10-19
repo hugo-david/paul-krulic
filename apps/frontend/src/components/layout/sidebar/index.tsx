@@ -7,7 +7,6 @@ import { Collapsible } from "@/components/ui/collapsible";
 import { textQueries } from "@/src/queries/text-query";
 
 export function SidebarIndex() {
-	// TODO: Remplacer par des données de l'API
 	const works = ["Projet 1", "Projet 2", "Projet 3", "Projet 4", "Projet 5"];
 	// const { data: texts } = useQuery(textQueries.list());
 
@@ -51,7 +50,7 @@ export function SidebarIndex() {
 								Texts
 							</Collapsible.Trigger>
 							<Collapsible.Content>
-								{texts?.map((text) => (
+								{/*{texts?.map((text) => (
 									<Link
 										key={text.id}
 										href={`/texts/${text.id}`}
@@ -59,7 +58,7 @@ export function SidebarIndex() {
 									>
 										{text.title}
 									</Link>
-								))}
+								))}*/}
 								{/*{texts?.length >= 5 && (
 									<Link
 										href="/texts"

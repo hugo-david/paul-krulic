@@ -1,4 +1,4 @@
-import type { TextType } from "@/src/types/text";
+import type { TextTypeResponse } from "@/src/types/text";
 import { getApi } from "@/utils/api";
 
 export const textQueries = {
@@ -7,7 +7,7 @@ export const textQueries = {
 			queryKey: ["text"],
 			queryFn: async () => {
 				const client = await getApi();
-				return client.get("api/text").json<TextType[]>();
+				return client.get("texts").json<TextTypeResponse>();
 			},
 		};
 	},

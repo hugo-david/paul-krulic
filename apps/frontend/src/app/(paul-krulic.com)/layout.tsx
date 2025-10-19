@@ -4,7 +4,7 @@ import { SidebarIndex } from "@/src/components/layout/sidebar";
 
 type Props = PropsWithChildren<{ children: React.ReactNode }>;
 
-export default function Layout({ children }: Props) {
+export default async function Layout({ children }: Props) {
 	return (
 		<div className="md:grid md:grid-cols-[auto_1fr]">
 			<Navbar />

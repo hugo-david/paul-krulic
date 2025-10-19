@@ -4,11 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import { Collapsible } from "@/components/ui/collapsible";
+import { Skeleton } from "@/components/ui/skeleton";
 import { textQueries } from "@/src/queries/text-query";
 
 export function SidebarIndex() {
 	const works = ["Projet 1", "Projet 2", "Projet 3", "Projet 4", "Projet 5"];
-	// const { data: texts } = useQuery(textQueries.list());
+	const { data: texts, isPending } = useQuery(textQueries.list());
 
 	return (
 		<nav className="sticky hidden min-h-screen w-64 py-14 md:grid">
@@ -45,30 +46,18 @@ export function SidebarIndex() {
 					</div>
 
 					<div className="flex flex-col gap-1.5">
-						<Collapsible className="w-full">
-							<Collapsible.Trigger className="cursor-pointer font-medium">
-								Texts
-							</Collapsible.Trigger>
-							<Collapsible.Content>
-								{/*{texts?.map((text) => (
-									<Link
-										key={text.id}
-										href={`/texts/${text.id}`}
-										className="text-secondary-500 text-xs hover:underline"
-									>
-										{text.title}
-									</Link>
-								))}*/}
-								{/*{texts?.length >= 5 && (
-									<Link
-										href="/texts"
-										className="mt-1 text-secondary-500 text-xs underline"
-									>
-										Voir plus
-									</Link>
-								)}*/}
-							</Collapsible.Content>
-						</Collapsible>
+						{isPending ? (
+							<Skeleton className="h-6 w-full" />
+						) : (
+							<Collapsible className="w-full">
+								<Collapsible.Trigger className="cursor-pointer font-medium">
+									Texts
+								</Collapsible.Trigger>
+								<Collapsible.Content>
+									{/*@TODO: add texts list here*/}
+								</Collapsible.Content>
+							</Collapsible>
+						)}
 					</div>
 
 					<div className="flex flex-col gap-1.5">

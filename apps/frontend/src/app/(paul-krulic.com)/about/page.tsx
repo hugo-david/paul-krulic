@@ -15,7 +15,7 @@ export default async function AboutPage() {
 
 	return (
 		<HydrationBoundary state={dehydrate(client)}>
-			<div className="w-full space-y-8">
+			<div className="w-full space-y-28">
 				<AboutCoverImage />
 				<AboutPageSections />
 			</div>

@@ -15,7 +15,7 @@ export function AboutSectionBiography() {
 	return (
 		<div className="flex flex-col items-center justify-center">
 			<div className="max-w-3xl space-y-6">
-				<h2 className="text-center font-semibold text-lg">
+				<h2 className="text-center font-semibold text-xl">
 					{bio.title || "Biographie"}
 				</h2>
 				<p

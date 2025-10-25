@@ -22,7 +22,7 @@ export function AboutSectionTextImageLeft({ section }: Props) {
 				/>
 
 				<div className="flex flex-col space-y-6 md:w-1/2">
-					<h2 className="font-semibold text-lg">{section.title}</h2>
+					<h2 className="font-semibold text-xl">{section.title}</h2>
 					<p
 						className="markdown-content whitespace-pre-wrap text-justify text-sm"
 						dangerouslySetInnerHTML={{

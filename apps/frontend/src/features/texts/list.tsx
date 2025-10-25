@@ -5,9 +5,7 @@ import { TextCard } from "@/features/texts/card";
 import { textQueries } from "@/src/queries/text-query";
 
 export function TextsList() {
-	const { data: texts, isPending: isTextsPending } = useQuery(
-		textQueries.list(),
-	);
+	const { data: texts } = useQuery(textQueries.list());
 	return (
 		<div className="flex flex-wrap gap-14 py-6 md:py-24">
 			{texts?.data.map((t) => (

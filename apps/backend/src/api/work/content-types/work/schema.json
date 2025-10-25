@@ -54,6 +54,11 @@
         "images",
         "files"
       ]
+    },
+    "pinned": {
+      "type": "boolean",
+      "required": true,
+      "default": false
     }
   }
 }

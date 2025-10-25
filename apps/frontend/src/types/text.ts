@@ -1,12 +1,14 @@
-import type { StrapiBaseTypeResponse } from ".";
+import type { StrapiBaseTypeResponse } from "./strapi";
 
-export type TextTypeResponse = StrapiBaseTypeResponse<{
+export type TextsTypeResponse = StrapiBaseTypeResponse<Array<TextType>>;
+export type TextTypeResponse = StrapiBaseTypeResponse<TextType>;
+
+export type TextType = {
 	id: number;
 	documentId: string;
 	title: string;
 	content: string;
+	description: string;
 	createdAt: Date;
 	updatedAt: Date;
-}>;
-
-export type TextType = TextTypeResponse["data"];
+};

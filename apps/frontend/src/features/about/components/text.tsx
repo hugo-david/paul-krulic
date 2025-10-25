@@ -1,11 +1,11 @@
 import { processor } from "@/src/libs/remark";
 import type { Section } from "@/src/types/about";
 
-type Props = {
+type AboutSectionTextProps = {
 	section: Section;
 };
 
-export function AboutSectionText({ section }: Props) {
+export function AboutSectionText({ section }: AboutSectionTextProps) {
 	if (!section.content) return null;
 
 	return (
@@ -15,7 +15,7 @@ export function AboutSectionText({ section }: Props) {
 					{section.title || "Biographie"}
 				</h2>
 				<p
-					className="whitespace-pre-wrap text-justify text-sm"
+					className="markdown-content whitespace-pre-wrap text-justify text-sm"
 					dangerouslySetInnerHTML={{
 						__html: processor.processSync(section.content || ""),
 					}}

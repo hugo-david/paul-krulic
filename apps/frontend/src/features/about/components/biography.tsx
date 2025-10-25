@@ -19,7 +19,7 @@ export function AboutSectionBiography() {
 					{bio.title || "Biographie"}
 				</h2>
 				<p
-					className="whitespace-pre-wrap text-justify text-sm"
+					className="markdown-content whitespace-pre-wrap text-justify text-sm"
 					dangerouslySetInnerHTML={{
 						__html: processor.processSync(bio?.content || ""),
 					}}

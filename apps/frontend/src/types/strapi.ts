@@ -1,5 +1,5 @@
 export type StrapiBaseTypeResponse<TResponse> = {
-	data: TResponse[];
+	data: TResponse;
 	meta: {
 		pagination: {
 			page: number;

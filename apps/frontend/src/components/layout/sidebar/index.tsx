@@ -54,7 +54,7 @@ export function SidebarIndex() {
 							{texts?.data.map((text) => (
 								<Link
 									key={text.id}
-									href={`/texts/${text.id}`}
+									href={`/texts/${text.documentId}`}
 									className="text-secondary-500 text-xs hover:underline"
 								>
 									{text.title}

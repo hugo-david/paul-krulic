@@ -29,14 +29,6 @@
       "type": "richtext",
       "required": true
     },
-    "section": {
-      "type": "dynamiczone",
-      "components": [
-        "section.text-only",
-        "section.text-image"
-      ],
-      "required": false
-    },
     "type": {
       "type": "enumeration",
       "required": true,
@@ -45,6 +37,13 @@
         "sculptures",
         "paintings",
         "installation"
+      ]
+    },
+    "section": {
+      "type": "dynamiczone",
+      "components": [
+        "section.text-only",
+        "section.text-image"
       ]
     },
     "gallery": {

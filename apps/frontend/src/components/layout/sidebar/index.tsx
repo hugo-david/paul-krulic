@@ -48,7 +48,7 @@ export function SidebarIndex() {
 				) : (
 					<Collapsible className="w-full">
 						<Collapsible.Trigger className="cursor-pointer font-medium uppercase">
-							Texts
+							Textes
 						</Collapsible.Trigger>
 						<Collapsible.Content>
 							{texts?.data.map((text) => (

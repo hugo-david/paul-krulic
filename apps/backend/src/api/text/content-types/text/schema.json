@@ -17,8 +17,14 @@
       "unique": false
     },
     "content": {
-      "type": "blocks",
+      "type": "richtext",
       "required": true
+    },
+    "description": {
+      "type": "string",
+      "default": "De Hugo Dupont - 28.09.2019 ",
+      "maxLength": 50,
+      "required": false
     }
   }
 }

@@ -11,9 +11,9 @@ export function AboutSectionTextImageRight({
 		<div className="flex justify-center">
 			<div className="flex max-w-3xl flex-col gap-10 md:flex-row">
 				<div className="flex flex-col space-y-6 md:w-1/2">
-					<h2 className="font-semibold text-lg">{section.title}</h2>
+					<h2 className="font-semibold text-xl">{section.title}</h2>
 					<p
-						className="whitespace-pre-wrap text-justify text-sm"
+						className="markdown-content whitespace-pre-wrap text-justify text-sm"
 						dangerouslySetInnerHTML={{
 							__html: processor.processSync(section?.content || ""),
 						}}

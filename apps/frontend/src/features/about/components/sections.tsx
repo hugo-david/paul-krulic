@@ -21,7 +21,7 @@ export function AboutPageSections() {
 	);
 
 	return (
-		<div className="space-y-12">
+		<div className="space-y-28">
 			{biographySection && <AboutSectionBiography />}
 
 			{textSections?.map((section) => (

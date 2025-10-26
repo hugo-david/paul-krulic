@@ -515,6 +515,7 @@ export interface ApiWorkWork extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::work.work'> &
       Schema.Attribute.Private;
+    pinnedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
     section: Schema.Attribute.DynamicZone<
       ['section.text-only', 'section.text-image']

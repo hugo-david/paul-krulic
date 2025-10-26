@@ -13,6 +13,7 @@ export type Work = {
 	title: string;
 	description: string;
 	type: "sculptures" | "paintings" | "installation";
+	date: string;
 	createdAt: string;
 	updatedAt: string;
 	publishedAt: string;

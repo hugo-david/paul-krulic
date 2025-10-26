@@ -39,6 +39,11 @@
         "installation"
       ]
     },
+    "date": {
+      "type": "string",
+      "maxLength": 12,
+      "required": true
+    },
     "section": {
       "type": "dynamiczone",
       "components": [

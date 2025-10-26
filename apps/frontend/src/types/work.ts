@@ -1,0 +1,42 @@
+import type { StrapiImage } from "@/src/types/image";
+import type { StrapiBaseTypeResponse } from "./strapi";
+
+export type WorkTypeResponse = StrapiBaseTypeResponse<Work[]>;
+
+export type WorkMenuTypeResponse = StrapiBaseTypeResponse<
+	Pick<Work, "documentId" | "title">[]
+>;
+
+export type Work = {
+	id: number;
+	documentId: string;
+	title: string;
+	description: string;
+	type: "sculptures" | "paintings" | "installation";
+	createdAt: string;
+	updatedAt: string;
+	publishedAt: string;
+	isPinned: boolean;
+	pinnedAt: Date;
+	cover_image: StrapiImage;
+	section: Section[];
+	gallery: StrapiImage[];
+};
+
+export type Section = TextSectionType | TextImageSectionType;
+
+export type TextSectionType = {
+	__component: "section.text-only";
+	id: number;
+	title: string | null;
+	content: string;
+};
+
+export type TextImageSectionType = {
+	__component: "section.text-image";
+	id: number;
+	title: string | null;
+	content: string;
+	image_position: "left" | "right";
+	image: StrapiImage;
+};

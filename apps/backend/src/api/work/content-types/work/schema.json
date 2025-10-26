@@ -55,7 +55,7 @@
         "files"
       ]
     },
-    "pinned": {
+    "isPinned": {
       "type": "boolean",
       "required": true,
       "default": false

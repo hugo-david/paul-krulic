@@ -144,7 +144,7 @@ importers:
         version: 9.1.10(@testing-library/dom@10.1.0)(prettier@3.3.3)(vite@5.4.19(@types/node@20.19.17)(lightningcss@1.30.1)(terser@5.44.0))
       tailwindcss:
         specifier: ^4
-        version: 4.1.13
+        version: 4.1.16
       typescript:
         specifier: ^5
         version: 5.9.2
@@ -1423,8 +1423,14 @@ packages:
   '@lezer/common@1.2.3':
     resolution: {integrity: sha512-w7ojc8ejBqr2REPsWxJjrMFsA/ysDCFICn8zEOR9mrqzOu2amhITYuLD8ag6XZf0CFXDrhKqw7+tW8cX66NaDA==}
 
+  '@lezer/common@1.3.0':
+    resolution: {integrity: sha512-L9X8uHCYU310o99L3/MpJKYxPzXPOS7S0NmBaM7UO/x2Kb2WbmMLSkfvdr1KxRIFYOpbY0Jhn7CfLSUDzL8arQ==}
+
   '@lezer/highlight@1.2.1':
     resolution: {integrity: sha512-Z5duk4RN/3zuVO7Jq0pGLJ3qynpxUVsh7IbUbGj88+uV2ApSAn6kWg2au3iJb+0Zi7kKtqffIESgNcRXWZWmSA==}
+
+  '@lezer/highlight@1.2.3':
+    resolution: {integrity: sha512-qXdH7UqTvGfdVBINrgKhDsVTJTxactNNxLk7+UMwZhU13lMHaOBlJe9Vqp907ya56Y3+ed2tlqzys7jDkTmW0g==}
 
   '@lezer/json@1.0.3':
     resolution: {integrity: sha512-BP9KzdF9Y35PDpv04r0VeSTKDeox5vVr3efE7eBbx3r4s3oNLfunchejZhjArmeieBH+nVOpgIiBJpEAv8ilqQ==}
@@ -2335,6 +2341,7 @@ packages:
   '@strapi/admin@5.24.1':
     resolution: {integrity: sha512-MOgyyblkE0FtmPVxIpLKEC74Ulkskz0A68U1k0Iq0tCmJy4XAEgMwAfJdw+mLJ7M7ZWYYqcl8ZIITTO2ckcbHg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/data-transfer': ^5.0.0
       react: ^17.0.0 || ^18.0.0
@@ -2345,11 +2352,13 @@ packages:
   '@strapi/cloud-cli@5.24.1':
     resolution: {integrity: sha512-lPDDDcn5buMLHtAbXdAIWqTu5RVjiRscKt77SaOFm0MPEXFk+Fat29DCPMIMNgLCoWPqv27am0jZMekDOkB2mw==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     hasBin: true
 
   '@strapi/content-manager@5.24.1':
     resolution: {integrity: sha512-Rt9yiG9fHecwIrwovFGaoc3/FOOQgQSU3wbVZMKuYcBV+oasTUPIMK5A9yrKoSBhVwKMV8XfArnWW4gYMQdV9g==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       react: ^17.0.0 || ^18.0.0
@@ -2360,6 +2369,7 @@ packages:
   '@strapi/content-releases@5.24.1':
     resolution: {integrity: sha512-WbyfpiITJKRiD1DUvg8uwjQQ1ihzJ+r0H92AbQbcXvGxR7+S+eN3lJkJg0IknMxz1OzPt7i8rmAcDlVmmLyJzg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       '@strapi/content-manager': ^5.0.0
@@ -2371,6 +2381,7 @@ packages:
   '@strapi/content-type-builder@5.24.1':
     resolution: {integrity: sha512-Ayq51V+kRvkNRBGDXSKyYYG1qisFHOBhqCgPGAq5vEXYO5Iysh9lbDwd3fnOZjo2AnFSBeEhaQtpyr/W4JfgvA==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       react: ^17.0.0 || ^18.0.0
@@ -2381,14 +2392,17 @@ packages:
   '@strapi/core@5.24.1':
     resolution: {integrity: sha512-7BAoUWixMjalFikX8ZKacRc1P723QUVYnLdsEG6phs33neXuN59LY8VfWo4bmus8ugQLoIZIcd5/nOJPn3nPgw==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/data-transfer@5.24.1':
     resolution: {integrity: sha512-+4n/sru1p5DQKI4+fJ1bJzAqj4xmvRWpK1CNEboWnt3gPmNr/atDTqkSSsp6zGYc3hCG0XUD74HlwJgVvih/Wg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/database@5.24.1':
     resolution: {integrity: sha512-chf7HoO0CG3UxAeTCJZFYTr9JbbbmVNUO2f80wXcUw3p25hjuecaBhbVT0HTKw5k0gDMWKxTMeoP+/aEJwt8Cg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/design-system@2.0.0-rc.29':
     resolution: {integrity: sha512-Up8wGVdo1mvTK/F/u7qEgHn298rRaitBI+hn0RgtU90CynLO+Lo+b2mo7aGY+ZRk6hYp7xkXBW9fgS+DrnDNZA==}
@@ -2401,6 +2415,7 @@ packages:
   '@strapi/email@5.24.1':
     resolution: {integrity: sha512-rXpDTOHZb/2Wrp8PJ1lvsYZtf/n1nmDiFENBWRP94sQXxHxCcKkOVsC4UUSIqw2VoPlApDYy/d71JlSuy6FkBw==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       koa: ^2.15.2
@@ -2412,10 +2427,12 @@ packages:
   '@strapi/generators@5.24.1':
     resolution: {integrity: sha512-Eyt4UuhSIpb4IsWl81ZcaOLb9TuSPrU6aqfky4xGqZw6st/BIBvM6GSPMyMSAsbgriQQO8cRKZ/Qmz7LNuC1MA==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/i18n@5.24.1':
     resolution: {integrity: sha512-kg2vU17nB9GVANetlFlwgJ1raHP6yfcFSPcX8g9viBLv/vdI0q8jvUzwNItpyqaFPqXUv06JvW5tUMr0xDi8SA==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       '@strapi/content-manager': ^5.0.0
@@ -2434,18 +2451,22 @@ packages:
   '@strapi/logger@5.24.1':
     resolution: {integrity: sha512-lJs5LVtYGbwdZY1KVaWJmWJmdbD7eJcjFZ3QPAOvxwvYxeJ/jNqCgLG+7/ykldM1c/DWz7ulCh5ggMMi5YUeSQ==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/openapi@5.24.1':
     resolution: {integrity: sha512-FEgXeBdZ8Zk44LUAnftKwjyosZYzlmA076CzkTLTmHk/bb/SgPApLntz+3efponiKvzOf/+AtrR9qPVkJ4unsg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/permissions@5.24.1':
     resolution: {integrity: sha512-56QS8EFGfofxLXzHGa41yaT7z1hUrCIH5bwt0+ZPWkXdKVn5CqO/g+9insaJ12g4u+tnpeMUXEX3enNRxFPfog==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/plugin-cloud@5.24.1':
     resolution: {integrity: sha512-Wd6rF1nY8bms5SZ0gp+5MEn+beRggRYuT1M8BxRnJw482XvyMeYqiTCdPq1Vnr8kLeKruW8P/gfr2LbeW6QABg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       '@strapi/strapi': ^5.0.0
@@ -2457,6 +2478,7 @@ packages:
   '@strapi/plugin-users-permissions@5.24.1':
     resolution: {integrity: sha512-j7sENpp/RkXSRsDz2/iR5eIaOYXtZaqMXAFTGnTopbQVZvKmMeWVRhNMzIc6x2L5W6QHz4/CDKtrHSbDdZMANQ==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/strapi': ^5.0.0
       react: ^17.0.0 || ^18.0.0
@@ -2467,14 +2489,17 @@ packages:
   '@strapi/provider-email-sendmail@5.24.1':
     resolution: {integrity: sha512-58ZQG2/oBgFaLWxcvxTNbKckfqCW3gCt+NVPFv5+1+TpjVT6qusgmuarz8JitV55IUv0EqgMC661Vog/whe7cA==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/provider-upload-local@5.24.1':
     resolution: {integrity: sha512-dT0ErSlWpSffBw/pYaM6cT50E8Y5I/68U2SlGYfFBUx+p3lOgtKSr4n0SLDgIslyoyGvDnz0Du5oHR8wuK4KDQ==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/review-workflows@5.24.1':
     resolution: {integrity: sha512-Pe3oUBkp5BUK644EziMk2ruHSh9kjnHCqzWHNyYBZtBjiN0EehAFEOLYNkGsFKqFV8ywhBBTSAtFoLXNwLr8gg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       '@strapi/content-manager': ^5.0.0
@@ -2486,6 +2511,7 @@ packages:
   '@strapi/strapi@5.24.1':
     resolution: {integrity: sha512-MqGCrGIBCSXXYftDwqkaPdXxK//veP57ZOrSR78ZvKL+KS+AkGhed1tiFbHNtgA8HDSyofTb/QtxSg2W7q0bsg==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     hasBin: true
     peerDependencies:
       react: ^17.0.0 || ^18.0.0
@@ -2496,10 +2522,12 @@ packages:
   '@strapi/types@5.24.1':
     resolution: {integrity: sha512-X6BRR0WYeX1Tf72w2ByKNJHul8wgefO3ypV7O054uOuSmbTT5608ICcGcM7h6dhC+JhCCwiSYpA2ijkCtf1mvQ==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/typescript-utils@5.24.1':
     resolution: {integrity: sha512-Yr0bqIzzgivuOmqnn4Em7kodABWQEPzWrOvs6j7hVYHV+sy2tY1pLM+kJpxv45HMJ7JDhdfLvDwLzK6cj5e/JA==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@strapi/ui-primitives@2.0.0-rc.29':
     resolution: {integrity: sha512-jLVuK0BMEG11INhdNgEuzvRQovxSEgcJ0BKCmOf4i5V2nygtliaBmhqy1bsu4sz+D/pEP4ZZLjjHzEnqr0XYoQ==}
@@ -2510,6 +2538,7 @@ packages:
   '@strapi/upload@5.24.1':
     resolution: {integrity: sha512-S/a2WTLICrjZUVZsl2jKuY6e0/WLYjlNPX8uUmJ7t4rIqaIzqZMLYptLi1EH5dS+gp9T5EquD30Bv+TSGSiG/Q==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
     peerDependencies:
       '@strapi/admin': ^5.0.0
       react: ^17.0.0 || ^18.0.0
@@ -2520,6 +2549,7 @@ packages:
   '@strapi/utils@5.24.1':
     resolution: {integrity: sha512-oCYHtpwJzM5qBK5TU/K+D21lwwMCsJww+wv9XqlgEfytGZsWx6cu9+LnBds1742WZSTyGCGiM2MppZRFlOHCrw==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
+    deprecated: This version is deprecated and should not be used.
 
   '@swc/core-darwin-arm64@1.13.20':
     resolution: {integrity: sha512-k/nqRwm6G3tw1BbCDxc3KmAMGsuDYA5Uh4MjYm23e+UziLyHz0z7W0zja3el+yGBIZXKlgSzWVFLsFDFzVqtgg==}
@@ -7183,6 +7213,9 @@ packages:
   tailwindcss@4.1.13:
     resolution: {integrity: sha512-i+zidfmTqtwquj4hMEwdjshYYgMbOrPzb9a0M3ZgNa0JMoZeFC6bxZvO8yr8ozS6ix2SDz0+mvryPeBs2TFE+w==}
 
+  tailwindcss@4.1.16:
+    resolution: {integrity: sha512-pONL5awpaQX4LN5eiv7moSiSPd/DLDzKVRJz8Q9PgzmAdd1R4307GQS2ZpfiN7ZmekdQrfhZZiSE5jkLR4WNaA==}
+
   tapable@2.2.3:
     resolution: {integrity: sha512-ZL6DDuAlRlLGghwcfmSn9sK3Hr6ArtyudlSAiCqQ6IfE+b+HHbydbYDIG15IfS5do+7XQQBdBiubF/cV2dnDzg==}
     engines: {node: '>=6'}
@@ -8706,7 +8739,7 @@ snapshots:
       '@codemirror/language': 6.11.3
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.3
-      '@lezer/common': 1.2.3
+      '@lezer/common': 1.3.0
 
   '@codemirror/commands@6.8.1':
     dependencies:
@@ -8750,7 +8783,7 @@ snapshots:
       '@codemirror/language': 6.11.3
       '@codemirror/state': 6.5.2
       '@codemirror/view': 6.38.3
-      '@lezer/highlight': 1.2.1
+      '@lezer/highlight': 1.2.3
 
   '@codemirror/view@6.38.3':
     dependencies:
@@ -9279,9 +9312,15 @@ snapshots:
 
   '@lezer/common@1.2.3': {}
 
+  '@lezer/common@1.3.0': {}
+
   '@lezer/highlight@1.2.1':
     dependencies:
       '@lezer/common': 1.2.3
+
+  '@lezer/highlight@1.2.3':
+    dependencies:
+      '@lezer/common': 1.3.0
 
   '@lezer/json@1.0.3':
     dependencies:
@@ -16473,6 +16512,8 @@ snapshots:
   tailwind-merge@3.3.1: {}
 
   tailwindcss@4.1.13: {}
+
+  tailwindcss@4.1.16: {}
 
   tapable@2.2.3: {}
 

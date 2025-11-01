@@ -23,7 +23,7 @@
     "nuqs": "^2.7.2",
     "qs": "^6.14.0",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "react-dom": "19.2.0",
     "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
     "remark-highlight": "^0.1.1",

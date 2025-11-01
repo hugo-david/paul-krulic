@@ -6,8 +6,8 @@ import {
 import { cn } from "@/src/utils/cn";
 
 export function HomeButtonFilter({ label, value }: FILTERS_MAPPING_TYPE) {
-	const [type, setType] = useQueryState(
-		"type",
+	const [workType, setWorkType] = useQueryState(
+		"workType",
 		parseAsStringEnum<(typeof FILTER_VALUES)[number]>([
 			...FILTER_VALUES,
 		]).withDefault(""),
@@ -16,11 +16,11 @@ export function HomeButtonFilter({ label, value }: FILTERS_MAPPING_TYPE) {
 		<button
 			type="button"
 			className={cn(
-				"cursor-pointer text-secondary-500 uppercase hover:underline",
-				type === value && "text-primary-500",
+				"cursor-pointer text-secondary-500 text-sm uppercase hover:underline md:text-base",
+				workType === value && "text-primary-500",
 			)}
 			onClick={() => {
-				setType(value);
+				setWorkType(value, { scroll: false });
 			}}
 		>
 			{label}

@@ -9,6 +9,26 @@ export const workQs = {
 			{ encodeValuesOnly: true },
 		);
 	},
+
+	"by-work-type": (workType: string) => {
+		return qs.stringify(
+			{
+				filters: {
+					...(workType
+						? {
+								type: workType,
+							}
+						: null),
+				},
+				fields: ["id", "title", "documentId", "date"],
+				populate: ["cover_image"],
+			},
+			{
+				encodeValuesOnly: true,
+			},
+		);
+	},
+
 	menu: () => {
 		return qs.stringify(
 			{

@@ -7,6 +7,10 @@ export type WorkMenuTypeResponse = StrapiBaseTypeResponse<
 	Pick<Work, "documentId" | "title">[]
 >;
 
+export type WorkHomeFilteredByType = StrapiBaseTypeResponse<
+	Pick<Work, "cover_image" | "id" | "documentId" | "title" | "date">[]
+>;
+
 export type Work = {
 	id: number;
 	documentId: string;

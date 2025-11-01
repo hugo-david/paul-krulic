@@ -18,15 +18,15 @@ export default function PinnedWorks() {
 	if (!pinned) return null;
 
 	return (
-		<Link href={`/works/${pinned.documentId}`} className="md:-mr-6 space-y-3">
+		<Link href={`/works/${pinned.documentId}`} className="md:-mr-6space-y-3">
 			<Image
 				src={`${process.env.NEXT_PUBLIC_BASE_API_URL}${pinned.cover_image.url}`}
 				alt="Paul Krulic"
 				width={1200}
 				height={400}
-				className="h-auto w-full"
+				className="h-auto max-h-[500px] w-full object-cover"
 			/>
-			<div className="flex gap-4">
+			<div className="flex gap-4 text-sm md:text-base">
 				<p className="text-primary-500 uppercase hover:underline">
 					{pinned.title}
 				</p>

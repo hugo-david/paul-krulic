@@ -1,0 +1,37 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import Image from "next/image";
+import Link from "next/link";
+import { workQueries } from "@/src/queries/work/queries";
+
+export default function PinnedWorks() {
+	const { data: works } = useQuery(workQueries.list());
+
+	// first pinned work
+	const pinned = works?.data
+		.filter((work) => work?.pinnedAt)
+		.sort(
+			(a, b) => new Date(b.pinnedAt).getTime() - new Date(a.pinnedAt).getTime(),
+		)[0];
+
+	if (!pinned) return null;
+
+	return (
+		<Link href={`/works/${pinned.documentId}`} className="md:-mr-6space-y-3">
+			<Image
+				src={`${process.env.NEXT_PUBLIC_BASE_API_URL}${pinned.cover_image.url}`}
+				alt="Paul Krulic"
+				width={1200}
+				height={400}
+				className="h-auto max-h-[500px] w-full object-cover"
+			/>
+			<div className="flex gap-4 text-sm md:text-base">
+				<p className="text-primary-500 uppercase hover:underline">
+					{pinned.title}
+				</p>
+				<p className="text-secondary-500 uppercase">{pinned.date}</p>
+			</div>
+		</Link>
+	);
+}

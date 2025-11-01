@@ -6,9 +6,13 @@ import Link from "next/link";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
 import { textQueries } from "@/src/queries/text-query";
+import { workQueries } from "@/src/queries/work/queries";
 
 export function SidebarIndex() {
-	const works = ["Projet 1", "Projet 2", "Projet 3", "Projet 4", "Projet 5"];
+	const { data: works, isPending: isWorksPending } = useQuery(
+		workQueries.menu(),
+	);
+
 	const { data: texts, isPending: isTextsPending } = useQuery(
 		textQueries.list(),
 	);
@@ -20,31 +24,35 @@ export function SidebarIndex() {
 			</Link>
 
 			<div className="flex flex-col gap-1.5">
-				<Collapsible className="w-full">
-					<Collapsible.Trigger className="cursor-pointer font-medium uppercase">
-						Works
-					</Collapsible.Trigger>
-					<Collapsible.Content>
-						{works.map((work) => (
+				{isWorksPending ? (
+					<Skeleton className="h-4 w-full" />
+				) : (
+					<Collapsible className="w-full">
+						<Collapsible.Trigger className="cursor-pointer font-medium uppercase">
+							Works
+						</Collapsible.Trigger>
+						<Collapsible.Content>
+							{works?.data.map((work) => (
+								<Link
+									key={work.documentId}
+									href={`/works/${work.documentId}`}
+									className="text-secondary-500 text-xs hover:underline"
+								>
+									{work.title}
+								</Link>
+							))}
 							<Link
-								key={work}
-								href={`/works/${work.toLowerCase().replace(" ", "-")}`}
-								className="text-secondary-500 text-xs hover:underline"
+								href="/works"
+								className="mt-1 font-semibold text-secondary-500 text-xs underline"
 							>
-								{work}
+								Voir plus
 							</Link>
-						))}
-						<Link
-							href="/works"
-							className="mt-1 font-semibold text-secondary-500 text-xs underline"
-						>
-							Voir plus
-						</Link>
-					</Collapsible.Content>
-				</Collapsible>
+						</Collapsible.Content>
+					</Collapsible>
+				)}
 
 				{isTextsPending ? (
-					<Skeleton className="h-6 w-full" />
+					<Skeleton className="h-4 w-full" />
 				) : (
 					<Collapsible className="w-full">
 						<Collapsible.Trigger className="cursor-pointer font-medium uppercase">

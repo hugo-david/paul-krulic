@@ -3,17 +3,17 @@ import { TextHeader } from "@/src/features/texts/header";
 
 type Props = {
 	params: Promise<{
-		id: string;
+		documentId: string;
 	}>;
 };
 
 export default async function TextPage({ params }: Props) {
-	const { id } = await params;
+	const { documentId } = await params;
 
 	return (
 		<div className="space-y-6 py-6 md:space-y-12 md:py-24">
-			<TextHeader textId={id} />
-			<TextContent textId={id} />
+			<TextHeader textId={documentId} />
+			<TextContent textId={documentId} />
 		</div>
 	);
 }

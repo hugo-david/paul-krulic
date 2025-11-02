@@ -1,8 +1,16 @@
-export default function Page() {
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { WorkList } from "@/src/features/works/list";
+import { getQueryClient } from "@/src/libs/tanstack-query";
+import { workQueries } from "@/src/queries/work/queries";
+
+export default async function WorksPage() {
+	const queryClient = getQueryClient();
+
+	await queryClient.prefetchQuery(workQueries.list());
+
 	return (
-		<div>
-			<h1>Works</h1>
-			<p>This is the works page.</p>
-		</div>
+		<HydrationBoundary state={dehydrate(queryClient)}>
+			<WorkList />
+		</HydrationBoundary>
 	);
 }

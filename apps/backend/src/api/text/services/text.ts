@@ -2,6 +2,6 @@
  * text service
  */
 
-import { factories } from '@strapi/strapi';
+import { factories } from "@strapi/strapi";
 
-export default factories.createCoreService('api::text.text');
+export default factories.createCoreService("api::text.text");

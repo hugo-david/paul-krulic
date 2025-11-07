@@ -35,7 +35,7 @@ const FILTERS_MAPPING: FILTERS_MAPPING_TYPE[] = [
 
 export function HomeFilters() {
 	return (
-		<div className="flex gap-3 md:gap-8 flex-wrap">
+		<div className="flex flex-wrap gap-3 md:gap-8">
 			{FILTERS_MAPPING.map(({ label, value }) => (
 				<HomeButtonFilter key={value} label={label} value={value} />
 			))}

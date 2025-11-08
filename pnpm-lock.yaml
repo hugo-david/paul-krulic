@@ -44,8 +44,8 @@ importers:
   apps/backend:
     dependencies:
       '@strapi/plugin-cloud':
-        specifier: 5.29.0
-        version: 5.29.0(666bfe0ab063e0f57d319ab451edd4bc)
+        specifier: 5.30.1
+        version: 5.30.1(666bfe0ab063e0f57d319ab451edd4bc)
       '@strapi/plugin-users-permissions':
         specifier: 5.29.0
         version: 5.29.0(f8d009a0d930853861a9ba46c4381ac6)
@@ -2511,8 +2511,8 @@ packages:
     resolution: {integrity: sha512-31PxUx8Kmfm7Rr37STHZKRo09N0NyRpO+30hX8LRV37lOcJGF65I+Sko/6bLe8cFLX9ZNujqed+zsEbw4Apf7w==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
 
-  '@strapi/plugin-cloud@5.29.0':
-    resolution: {integrity: sha512-S8R+49szJvjNIm5qS7DkJ9UuzwpkLVI2LggMB2Rh+0HllqKCRoqDSQyhW3FQHoucoUztGNC07cTQfItZfbDjbw==}
+  '@strapi/plugin-cloud@5.30.1':
+    resolution: {integrity: sha512-7BoH1+MuhOhWQaYZkhLpO0Eb+s31t4DAIUyjb3iBsxDKscRDJQCPmDtsXKW1YP1THfZM9vqaw3iojvcHqBrM9Q==}
     engines: {node: '>=18.0.0 <=22.x.x', npm: '>=6.0.0'}
     peerDependencies:
       '@strapi/admin': ^5.0.0
@@ -9918,7 +9918,7 @@ snapshots:
   '@radix-ui/react-popper@1.1.3(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
     dependencies:
       '@babel/runtime': 7.28.4
-      '@floating-ui/react-dom': 2.1.0(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@floating-ui/react-dom': 2.1.6(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@radix-ui/react-arrow': 1.0.3(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@radix-ui/react-compose-refs': 1.0.1(@types/react@19.2.2)(react@19.2.0)
       '@radix-ui/react-context': 1.0.1(@types/react@19.2.2)(react@19.2.0)
@@ -11101,7 +11101,7 @@ snapshots:
       qs: 6.11.1
       sift: 16.0.1
 
-  '@strapi/plugin-cloud@5.29.0(666bfe0ab063e0f57d319ab451edd4bc)':
+  '@strapi/plugin-cloud@5.30.1(666bfe0ab063e0f57d319ab451edd4bc)':
     dependencies:
       '@strapi/admin': 5.29.0(@babel/runtime@7.28.4)(@codemirror/autocomplete@6.19.1)(@codemirror/language@6.11.3)(@codemirror/lint@6.9.2)(@codemirror/search@6.5.11)(@codemirror/state@6.5.2)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.38.6)(@strapi/data-transfer@5.29.0(@types/node@22.19.0)(pg@8.8.0)(typescript@5.4.4))(@types/hoist-non-react-statics@3.3.7(@types/react@19.2.2))(@types/node@22.19.0)(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(codemirror@5.65.20)(debug@4.3.4)(pg@8.8.0)(react-dom@19.2.0(react@19.2.0))(react-router-dom@6.30.1(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(react@19.2.0)(redux@4.2.1)(styled-components@6.1.19(react-dom@19.2.0(react@19.2.0))(react@19.2.0))
       '@strapi/design-system': 2.0.0-rc.30(@babel/runtime@7.28.4)(@codemirror/autocomplete@6.19.1)(@codemirror/language@6.11.3)(@codemirror/lint@6.9.2)(@codemirror/search@6.5.11)(@codemirror/state@6.5.2)(@codemirror/theme-one-dark@6.1.3)(@codemirror/view@6.38.6)(@strapi/icons@2.0.0-rc.30(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(styled-components@6.1.19(react-dom@19.2.0(react@19.2.0))(react@19.2.0)))(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(codemirror@5.65.20)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(styled-components@6.1.19(react-dom@19.2.0(react@19.2.0))(react@19.2.0))

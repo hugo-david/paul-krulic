@@ -1,7 +1,5 @@
-import type { Event } from "@strapi/database/dist/lifecycles";
-
 export default {
-	async beforeCreate(event: Event) {
+	async beforeCreate(event: any) {
 		const { data } = event.params;
 
 		if ("isPinned" in data && data.isPinned === true) {
@@ -9,7 +7,7 @@ export default {
 		}
 	},
 
-	async beforeUpdate(event: Event) {
+	async beforeUpdate(event: any) {
 		const { data } = event.params;
 
 		if ("isPinned" in data && data.isPinned === true) {

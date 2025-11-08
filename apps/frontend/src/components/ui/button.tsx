@@ -3,6 +3,7 @@ import { LoaderCircleIcon } from "lucide-react";
 import { AnimatePresence, domAnimation, LazyMotion } from "motion/react";
 import { span as MotionSpan } from "motion/react-m";
 import type { ButtonHTMLAttributes, Ref } from "react";
+import { useFormContext } from "@/src/hooks/tanstack";
 import { cn } from "@/src/utils/cn";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -25,7 +26,7 @@ export function Button({
 	...props
 }: ButtonProps) {
 	const buttonClassName = cn(
-		"relative inline-flex items-center justify-center overflow-hidden rounded-md border border-transparent font-medium text-sm outline-none transition-colors disabled:cursor-not-allowed [&_svg]:shrink-0",
+		"relative inline-flex items-center justify-center overflow-hidden border border-transparent font-medium text-sm outline-none transition-colors disabled:cursor-not-allowed [&_svg]:shrink-0",
 		{
 			"bg-transparent text-black hover:not-disabled:bg-gray-100 focus-visible:bg-gray-100 disabled:bg-gray-100 disabled:text-gray-500":
 				variant === "ghost",

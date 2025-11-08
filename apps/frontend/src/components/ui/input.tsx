@@ -1,4 +1,5 @@
 import { Input as BaseUiInput } from "@base-ui-components/react";
+import { useFieldContext } from "@/src/hooks/tanstack";
 import { cn } from "@/utils/cn";
 
 export type InputProps = BaseUiInput.Props;
@@ -32,3 +33,23 @@ export function Input(props: InputProps) {
 		</div>
 	);
 }
+
+export type TanstackInputProps = Omit<
+	InputProps,
+	"value" | "onChange" | "onBlur"
+>;
+
+function TanstackInput(props: TanstackInputProps) {
+	const field = useFieldContext<string>();
+
+	return (
+		<Input
+			value={field.state.value ?? ""}
+			onChange={(e) => field.handleChange(e.target.value)}
+			onBlur={field.handleBlur}
+			{...props}
+		/>
+	);
+}
+
+Input.Tanstack = TanstackInput;

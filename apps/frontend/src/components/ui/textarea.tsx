@@ -17,7 +17,7 @@ export function Textarea({ className, ref, ...props }: TextareaProps) {
 			<textarea
 				className={cn(
 					// default
-					"min-h-32 w-full resize-y border border-primary-500 bg-white p-3 text-base text-primary-500 outline-none transition-colors placeholder:text-secondary-500 sm:text-sm",
+					"min-h-52 w-full resize-y border border-primary-500 bg-white p-3 text-base text-primary-500 outline-none transition-colors placeholder:text-secondary-500 sm:text-sm",
 					// hover
 					"hover:not-disabled:border-secondary-500",
 					// focus

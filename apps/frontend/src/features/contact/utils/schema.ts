@@ -9,3 +9,5 @@ export const contactFormSchema = z.object({
 		.optional(),
 	message: z.string("Message est requis").nonempty(),
 });
+
+export type ContactFormData = z.infer<typeof contactFormSchema>;

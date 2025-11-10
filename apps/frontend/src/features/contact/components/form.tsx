@@ -2,28 +2,14 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import { contactFormSchema } from "@/features/contact/utils/schema";
+import { useContactForm } from "@/features/contact/hooks/use-form";
 import { Field } from "@/src/components/ui/field";
 import { Skeleton } from "@/src/components/ui/skeleton";
-import { useAppForm } from "@/src/hooks/tanstack";
 import { contactQueries } from "@/src/queries/contact/queries";
 
 export function ContactForm() {
 	const { data: contact, isPending } = useQuery(contactQueries.list());
-	console.log(contact);
-
-	// @TODO: separate form logic from component
-	const form = useAppForm({
-		validators: {
-			onSubmit: contactFormSchema,
-		},
-		onSubmit: ({ value }) => {
-			console.log(value);
-			// @TODO:
-			// Save in database
-			// Send email notification
-		},
-	});
+	const form = useContactForm();
 
 	const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -32,7 +18,7 @@ export function ContactForm() {
 
 	return (
 		<div className="flex items-stretch gap-4 md:h-[450px]">
-			{/* Image gauche */}
+			{/* Left img */}
 			{isPending ? (
 				<Skeleton className="flex-1" />
 			) : (
@@ -50,11 +36,11 @@ export function ContactForm() {
 				</div>
 			)}
 
-			{/* Formulaire */}
+			{/* form */}
 			<form
 				onSubmit={handleSubmit}
 				noValidate
-				className="flex flex-[2] flex-col gap-4"
+				className="flex flex-3 flex-col gap-4"
 			>
 				<form.AppField
 					name="name"
@@ -106,7 +92,7 @@ export function ContactForm() {
 				</div>
 			</form>
 
-			{/* Image droite */}
+			{/* right img */}
 			{isPending ? (
 				<Skeleton className="flex-1" />
 			) : (
@@ -117,8 +103,8 @@ export function ContactForm() {
 							contact?.data.right_image.url
 						}
 						alt={contact?.data.right_image.name || "Contact Image"}
-						width={contact?.data.right_image.width}
-						height={contact?.data.right_image.height}
+						width={700}
+						height={900}
 						className="h-full w-full object-cover"
 					/>
 				</div>

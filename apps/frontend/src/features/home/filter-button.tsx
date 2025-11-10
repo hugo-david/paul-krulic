@@ -16,7 +16,7 @@ export function HomeButtonFilter({ label, value }: FILTERS_MAPPING_TYPE) {
 		<button
 			type="button"
 			className={cn(
-				"cursor-pointer text-secondary-500 text-sm uppercase hover:underline md:text-base",
+				"mt-6 cursor-pointer text-secondary-500 text-sm uppercase hover:underline md:text-base",
 				workType === value && "text-primary-500",
 			)}
 			onClick={() => {

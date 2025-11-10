@@ -18,7 +18,7 @@ export default function PinnedWorks() {
 	if (!pinned) return null;
 
 	return (
-		<Link href={`/works/${pinned.documentId}`} className="md:-mr-6space-y-3">
+		<Link href={`/works/${pinned.documentId}`} className="md:-mr-6 space-y-3">
 			<Image
 				src={`${process.env.NEXT_PUBLIC_BASE_API_URL}${pinned.cover_image.url}`}
 				alt="Paul Krulic"
@@ -30,7 +30,9 @@ export default function PinnedWorks() {
 				<p className="text-primary-500 uppercase hover:underline">
 					{pinned.title}
 				</p>
-				<p className="text-secondary-500 uppercase">{pinned.date}</p>
+				<p className="text-primary-500 uppercase hover:underline">
+					{pinned.date}
+				</p>
 			</div>
 		</Link>
 	);

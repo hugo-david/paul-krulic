@@ -1,4 +1,6 @@
-import { isKyError } from "ky";
+import type { AnyFormApi } from "@tanstack/react-form";
+import { HTTPError } from "ky";
+import { toast } from "sonner";
 import {
 	type ContactFormData,
 	contactFormSchema,
@@ -11,15 +13,21 @@ export function useContactForm() {
 		validators: {
 			onSubmit: contactFormSchema,
 		},
-		onSubmit: async ({ value }: { value: ContactFormData }) => {
+		onSubmit: async ({
+			value,
+			formApi,
+		}: {
+			value: ContactFormData;
+			formApi: AnyFormApi;
+		}) => {
 			const api = await getApi();
 
 			try {
-				const response = await api
+				await api
 					.post("contact-messages", {
 						json: {
 							data: {
-								full_name1: value.name,
+								full_name: value.name,
 								email: value.email,
 								phone: value.phone,
 								message: value.message,
@@ -29,11 +37,23 @@ export function useContactForm() {
 					})
 					.json();
 
-				console.log("Contact form submitted successfully:", response);
+				toast.success("Votre message a été envoyé avec succès !");
+				formApi.reset();
 			} catch (error) {
-				if (isKyError(error)) {
-					console.log("here here error !!!");
-					// it means to work well with ky errors
+				if (error instanceof HTTPError) {
+					if (error.response.status === 400 || error.response.status === 422) {
+						toast.error(
+							"Données invalides. Veuillez vérifier les informations saisies.",
+						);
+					} else if (error.response.status === 500) {
+						toast.error(
+							"Une erreur est survenue. Veuillez réessayer plus tard.",
+						);
+					} else {
+						toast.error("Une erreur inattendue est survenue.");
+					}
+				} else {
+					toast.error("Une erreur inattendue est survenue.");
 				}
 			}
 		},

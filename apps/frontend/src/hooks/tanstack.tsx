@@ -17,8 +17,8 @@ function SubscribeButton({ label, ...props }: ButtonTanstackProps) {
 			{(isSubmitting) => (
 				<Button
 					disabled={isSubmitting}
-					{...props}
 					className="w-fit cursor-pointer border border-primary-500"
+					{...props}
 				>
 					{label}
 				</Button>

@@ -16,18 +16,18 @@
 		"docker-compose": "docker compose up"
 	},
 	"dependencies": {
-		"@strapi/plugin-cloud": "5.29.0",
-		"@strapi/plugin-users-permissions": "5.29.0",
-		"@strapi/strapi": "5.29.0",
+		"@strapi/plugin-cloud": "5.31.0",
+		"@strapi/plugin-users-permissions": "5.31.0",
+		"@strapi/strapi": "5.31.0",
 		"pg": "8.8.0",
-		"react": "^19.0.0",
-		"react-dom": "^19.0.0",
+		"react": "^18.0.0",
+		"react-dom": "^18.0.0",
 		"react-router-dom": "^6.0.0",
 		"styled-components": "^6.0.0"
 	},
 	"devDependencies": {
-		"@types/react": "^19",
-		"@types/react-dom": "^19"
+		"@types/react": "^18",
+		"@types/react-dom": "^18"
 	},
 	"strapi": {
 		"uuid": "0216d7c3-c847-4215-999b-c9ede57e2a5b",

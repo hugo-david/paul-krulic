@@ -1,2 +1,8 @@
 packages:
   - "apps/*"
+
+public-hoist-pattern:
+  - "!react"
+  - "!react-dom"
+  - "!@types/react"
+  - "!@types/react-dom"

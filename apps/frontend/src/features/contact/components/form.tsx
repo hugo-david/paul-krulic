@@ -22,7 +22,7 @@ export function ContactForm() {
 			{isPending ? (
 				<Skeleton className="flex-1" />
 			) : (
-				<div className="flex-1">
+				<div className="hidden flex-1 md:flex">
 					<Image
 						src={
 							(process.env.NEXT_PUBLIC_BASE_API_URL || "") +
@@ -43,7 +43,7 @@ export function ContactForm() {
 				className="flex flex-3 flex-col gap-4"
 			>
 				<form.AppField
-					name="name"
+					name="full_name"
 					children={(field) => (
 						<Field invalid={!field.state.meta.isValid}>
 							<field.Input placeholder="Votre nom*" />
@@ -96,7 +96,7 @@ export function ContactForm() {
 			{isPending ? (
 				<Skeleton className="flex-1" />
 			) : (
-				<div className="flex-1">
+				<div className="hidden flex-1 md:flex">
 					<Image
 						src={
 							(process.env.NEXT_PUBLIC_BASE_API_URL || "") +

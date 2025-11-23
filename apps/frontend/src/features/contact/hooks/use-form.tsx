@@ -6,7 +6,6 @@ import {
 	contactFormSchema,
 } from "@/src/features/contact/utils/schema";
 import { useAppForm } from "@/src/hooks/tanstack";
-import { getApi } from "@/src/utils/api";
 
 export function useContactForm() {
 	return useAppForm({
@@ -27,12 +26,10 @@ export function useContactForm() {
 			value: ContactFormData;
 			formApi: AnyFormApi;
 		}) => {
-			const api = await getApi();
-
 			try {
-				// sending strapi
-				await api
-					.post("contact-messages", {
+				// sending strapi via api routes
+				await ky
+					.post("/api/contact-messages", {
 						json: {
 							data: {
 								full_name: value.full_name,

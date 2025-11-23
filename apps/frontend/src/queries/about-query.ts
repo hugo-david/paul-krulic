@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import qs from "qs";
+import { clientApi } from "@/src/libs/api-client";
 import type { AboutType } from "@/src/types/about";
-import { getApi } from "@/utils/api";
 
 export const aboutQueries = {
 	"list-qs": () => {
@@ -23,9 +23,7 @@ export const aboutQueries = {
 		queryOptions({
 			queryKey: ["about"],
 			queryFn: async () => {
-				const api = await getApi();
-
-				return await api
+				return await clientApi
 					.get(`about?${aboutQueries["list-qs"]()}`)
 					.json<AboutType>();
 			},

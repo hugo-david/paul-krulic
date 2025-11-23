@@ -1,11 +1,10 @@
+import { clientApi } from "@/src/libs/api-client";
 import type { AboutType } from "@/src/types/about";
-import { getApi } from "@/utils/api";
 import { aboutQueries } from "./about-query";
 
 export const aboutApi = {
 	list: async () => {
-		const client = await getApi();
-		return client
+		return clientApi
 			.get("about", {
 				searchParams: aboutQueries["list-qs"](),
 			})

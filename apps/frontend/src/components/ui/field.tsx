@@ -1,6 +1,5 @@
 import { Field as BaseUiField } from "@base-ui-components/react";
 import type { AnyFieldApi } from "@tanstack/react-form";
-import { useFormContext } from "@/src/hooks/tanstack";
 import { cn } from "@/utils/cn";
 
 export type FieldProps = BaseUiField.Root.Props;
@@ -49,8 +48,8 @@ function Description(props: DescriptionProps) {
 export type ErrorProps = BaseUiField.Error.Props & { field: AnyFieldApi };
 
 // biome-ignore lint/suspicious/noShadowRestrictedNames: This is a valid name
-function Error({ field, ...props }: ErrorProps) {
-	const { className, ...rest } = props;
+function Error(props: ErrorProps) {
+	const { className, field, children, ...rest } = props;
 
 	return (
 		<>
@@ -60,7 +59,7 @@ function Error({ field, ...props }: ErrorProps) {
 					className={cn("text-red-500 text-xs", className)}
 					{...rest}
 				>
-					{field.state.meta.errors.map((e) => e.message).join(", ")}
+					{children || field.state.meta.errors.map((e) => e.message).join(", ")}
 				</BaseUiField.Error>
 			) : null}
 		</>

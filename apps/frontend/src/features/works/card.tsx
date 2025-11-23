@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Work } from "@/src/types/work";
+import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
 
 type WorkCardProps = {
 	work: Work;
@@ -16,7 +17,7 @@ export function WorkCard({ work }: WorkCardProps) {
 			>
 				<div className="relative aspect-[4/3] w-full overflow-hidden">
 					<Image
-						src={`${process.env.NEXT_PUBLIC_BASE_API_URL}${work.cover_image.url}`}
+						src={getStrapiMediaUrl(work.cover_image.url)}
 						alt={work.cover_image.alternativeText || work.title}
 						fill
 						sizes="(max-width: 768px) 100vw, 320px"

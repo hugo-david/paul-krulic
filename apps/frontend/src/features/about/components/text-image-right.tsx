@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { processor } from "@/src/libs/remark";
 import type { TextImageSectionType } from "@/src/types/about";
+import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
 
 export function AboutSectionTextImageRight({
 	section,
@@ -21,7 +22,7 @@ export function AboutSectionTextImageRight({
 				</div>
 
 				<Image
-					src={process.env.NEXT_PUBLIC_BASE_API_URL + section.image.url}
+					src={getStrapiMediaUrl(section.image.url)}
 					alt={section.image.name}
 					width={section.image.width}
 					height={section.image.height}

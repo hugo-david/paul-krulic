@@ -6,6 +6,7 @@ import Link from "next/link";
 import { parseAsStringEnum, useQueryState } from "nuqs";
 import { FILTER_VALUES } from "@/features/home/filters";
 import { workQueries } from "@/src/queries/work/queries";
+import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
 
 export function HomeWorkList() {
 	const [workType] = useQueryState(
@@ -33,7 +34,7 @@ export function HomeWorkList() {
 							className="aspect-[16/9] w-full space-y-1 md:aspect-[4/3] md:w-[calc(50%-3.5rem)]"
 						>
 							<Image
-								src={`${process.env.NEXT_PUBLIC_BASE_API_URL}${work.cover_image.url}`}
+								src={getStrapiMediaUrl(work.cover_image.url)}
 								alt={work.title}
 								width={work.cover_image.width}
 								height={work.cover_image.height}
@@ -55,7 +56,7 @@ export function HomeWorkList() {
 						className="aspect-[16/9] w-full space-y-1"
 					>
 						<Image
-							src={`${process.env.NEXT_PUBLIC_BASE_API_URL}${work.cover_image.url}`}
+							src={getStrapiMediaUrl(work.cover_image.url)}
 							alt={work.title}
 							width={work.cover_image.width}
 							height={work.cover_image.height}

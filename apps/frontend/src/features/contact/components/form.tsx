@@ -6,6 +6,7 @@ import { useContactForm } from "@/features/contact/hooks/use-form";
 import { Field } from "@/src/components/ui/field";
 import { Skeleton } from "@/src/components/ui/skeleton";
 import { contactQueries } from "@/src/queries/contact/queries";
+import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
 
 export function ContactForm() {
 	const { data: contact, isPending } = useQuery(contactQueries.list());
@@ -98,10 +99,7 @@ export function ContactForm() {
 			) : (
 				<div className="hidden flex-1 md:flex">
 					<Image
-						src={
-							(process.env.NEXT_PUBLIC_BASE_API_URL || "") +
-							contact?.data.right_image.url
-						}
+						src={getStrapiMediaUrl(contact?.data.right_image.url)}
 						alt={contact?.data.right_image.name || "Contact Image"}
 						width={700}
 						height={900}

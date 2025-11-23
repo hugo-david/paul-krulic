@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import { getApi } from "@/src/libs/api-client";
+import { clientApi } from "@/src/libs/api-client";
 import { workQs } from "@/src/queries/work/qs";
 import type {
 	WorkHomeFilteredByType,
@@ -12,8 +12,7 @@ export const workQueries = {
 		queryOptions({
 			queryKey: ["works", workQs.list()],
 			queryFn: async () => {
-				const api = await getApi();
-				return await api
+				return await clientApi
 					.get(`works?${workQs.list()}`)
 
 					.json<WorkTypeResponse>();
@@ -24,8 +23,7 @@ export const workQueries = {
 		queryOptions({
 			queryKey: ["works", workType],
 			queryFn: async () => {
-				const api = await getApi();
-				return await api
+				return await clientApi
 					.get(`works?${workQs["by-work-type"](workType)}`)
 					.json<WorkHomeFilteredByType>();
 			},
@@ -35,8 +33,7 @@ export const workQueries = {
 		queryOptions({
 			queryKey: ["works", "menu"],
 			queryFn: async () => {
-				const api = await getApi();
-				return await api
+				return await clientApi
 					.get(`works?${workQs.menu()}`)
 					.json<WorkMenuTypeResponse>();
 			},

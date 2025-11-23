@@ -1,6 +1,5 @@
 import { Field as BaseUiField } from "@base-ui-components/react";
 import type { AnyFieldApi } from "@tanstack/react-form";
-import { useFormContext } from "@/src/hooks/tanstack";
 import { cn } from "@/utils/cn";
 
 export type FieldProps = BaseUiField.Root.Props;

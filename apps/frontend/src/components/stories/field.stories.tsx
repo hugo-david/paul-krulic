@@ -25,7 +25,6 @@ export const Default: Story = {
 				<Field.Label>Label</Field.Label>
 				<Input />
 				<Field.Description>Description</Field.Description>
-				<Field.Error>Error</Field.Error>
 			</Field>
 		);
 	},

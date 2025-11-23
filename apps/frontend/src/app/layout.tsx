@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Overpass_Mono } from "next/font/google";
 import { Providers } from "@/providers/index";
-
 import "@/assets/styles/globals.css";
-import { cn } from "../utils/cn";
+import { cn } from "@/utils/cn";
 
 const overpassMono = Overpass_Mono({
 	variable: "--font-overpass-mono",

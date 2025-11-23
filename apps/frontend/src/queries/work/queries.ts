@@ -1,11 +1,11 @@
 import { queryOptions } from "@tanstack/react-query";
+import { getApi } from "@/src/libs/api-client";
 import { workQs } from "@/src/queries/work/qs";
 import type {
 	WorkHomeFilteredByType,
 	WorkMenuTypeResponse,
 	WorkTypeResponse,
 } from "@/src/types/work";
-import { getApi } from "@/src/utils/api";
 
 export const workQueries = {
 	list: () =>

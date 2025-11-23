@@ -1,5 +1,5 @@
+import { getApi } from "@/src/libs/api-client";
 import type { TextsTypeResponse, TextTypeResponse } from "@/src/types/text";
-import { getApi } from "@/utils/api";
 
 export const textQueries = {
 	list: () => {

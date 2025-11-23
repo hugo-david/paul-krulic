@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
+import { getApi } from "@/src/libs/api-client";
 import type { ContactResponseType } from "@/src/types/contact";
-import { getApi } from "@/src/utils/api";
 
 export const contactQueries = {
 	list: () =>

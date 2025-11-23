@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import qs from "qs";
+import { getApi } from "@/src/libs/api-client";
 import type { AboutType } from "@/src/types/about";
-import { getApi } from "@/utils/api";
 
 export const aboutQueries = {
 	"list-qs": () => {

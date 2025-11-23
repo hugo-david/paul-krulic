@@ -20,18 +20,12 @@ export async function POST(request: Request) {
 			react: ContactEmailTemplate(validatedData),
 		});
 
-		console.log(error);
-
 		if (error) {
-			return NextResponse.json(
-				{ error: "Erreur lors de l'envoi de l'email" },
-				{ status: 500 },
-			);
+			return NextResponse.json({ error }, { status: error.statusCode || 500 });
 		}
 
-		return NextResponse.json({ success: true, data });
+		return NextResponse.json({ data });
 	} catch (error) {
-		console.error("Erreur API contact:", error);
-		return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
+		return NextResponse.json({ error }, { status: 500 });
 	}
 }

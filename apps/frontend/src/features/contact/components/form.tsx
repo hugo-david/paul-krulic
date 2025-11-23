@@ -17,7 +17,7 @@ export function ContactForm() {
 	};
 
 	return (
-		<div className="flex items-stretch gap-4 md:h-[450px]">
+		<div className="flex w-full flex-col items-stretch gap-4 md:h-[450px] md:flex-row">
 			{/* Left img */}
 			{isPending ? (
 				<Skeleton className="flex-1" />
@@ -40,7 +40,7 @@ export function ContactForm() {
 			<form
 				onSubmit={handleSubmit}
 				noValidate
-				className="flex flex-3 flex-col gap-4"
+				className="flex w-full flex-1 flex-col gap-4 px-4 md:flex-3 md:px-0"
 			>
 				<form.AppField
 					name="full_name"

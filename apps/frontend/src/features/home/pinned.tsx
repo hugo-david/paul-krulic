@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import { workQueries } from "@/src/queries/work/queries";
+import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
 
 export default function PinnedWorks() {
 	const { data: works } = useQuery(workQueries.list());
@@ -20,7 +21,7 @@ export default function PinnedWorks() {
 	return (
 		<Link href={`/works/${pinned.documentId}`} className="md:-mr-6 space-y-3">
 			<Image
-				src={`${process.env.NEXT_PUBLIC_BASE_API_URL}${pinned.cover_image.url}`}
+				src={getStrapiMediaUrl(pinned.cover_image.url)}
 				alt="Paul Krulic"
 				width={1200}
 				height={400}

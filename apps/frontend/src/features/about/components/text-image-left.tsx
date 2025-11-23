@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { processor } from "@/src/libs/remark";
 import type { TextImageSectionType } from "@/src/types/about";
+import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
 
 type Props = {
 	section: TextImageSectionType;
@@ -14,7 +15,7 @@ export function AboutSectionTextImageLeft({ section }: Props) {
 				style={{ maxWidth: "calc(768px + (100% - 768px) / 2)" }}
 			>
 				<Image
-					src={process.env.NEXT_PUBLIC_BASE_API_URL + section.image.url}
+					src={getStrapiMediaUrl(section.image.url)}
 					alt={section.image.name}
 					width={section.image.width}
 					height={section.image.height}

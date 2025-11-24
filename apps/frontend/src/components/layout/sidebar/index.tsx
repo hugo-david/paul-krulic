@@ -110,10 +110,19 @@ export function SidebarIndex() {
 				<Link href="/about" className="uppercase">
 					A propos
 				</Link>
+
 				<Link href="/contact" className="uppercase">
 					Contact
 				</Link>
-				<Link href="/instagram" className="uppercase">
+
+				<Link
+					href={
+						"https://www.instagram.com/paulkrulic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+					}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="text-sm"
+				>
 					Instagram
 				</Link>
 			</div>

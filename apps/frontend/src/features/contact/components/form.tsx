@@ -25,10 +25,7 @@ export function ContactForm() {
 			) : (
 				<div className="hidden flex-1 md:flex">
 					<Image
-						src={
-							(process.env.NEXT_PUBLIC_BASE_API_URL || "") +
-							contact?.data.left_image.url
-						}
+						src={getStrapiMediaUrl(contact?.data.left_image.url)}
 						alt={contact?.data.left_image.name || "Contact Image"}
 						width={700}
 						height={900}

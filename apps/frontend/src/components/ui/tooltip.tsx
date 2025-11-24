@@ -21,10 +21,14 @@ function TooltipContent(props: TooltipContentProps) {
 
 	return (
 		<BaseUITooltip.Portal>
-			<BaseUITooltip.Positioner sideOffset={sideOffset} {...rest}>
+			<BaseUITooltip.Positioner
+				sideOffset={sideOffset}
+				className="z-50"
+				{...rest}
+			>
 				<BaseUITooltip.Popup
 					className={cn(
-						"flex max-w-96 origin-(--transform-origin) flex-col bg-[canvas] p-2 text-sm shadow shadow-gray-300 outline-1 outline-gray-300 transition-[transform,scale,opacity] data-ending-style:scale-90 data-starting-style:scale-90 data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:duration-0",
+						"z-50 flex max-w-96 origin-(--transform-origin) flex-col bg-[canvas] p-2 text-sm shadow shadow-gray-300 outline-1 outline-gray-300 transition-[transform,scale,opacity] data-ending-style:scale-90 data-starting-style:scale-90 data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:duration-0",
 						className,
 					)}
 				>

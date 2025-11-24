@@ -17,7 +17,10 @@ export function ContactForm() {
 	};
 
 	return (
-		<div className="flex w-full flex-col items-stretch gap-4 md:h-[450px] md:flex-row">
+		<div
+			className="flex w-full flex-col items-stretch gap-4 md:h-[450px] md:flex-row"
+			id="contact-form"
+		>
 			{/* Left img */}
 			{isPending ? (
 				<Skeleton className="flex-1" />

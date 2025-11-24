@@ -17,6 +17,15 @@ export function SidebarIndex() {
 		textQueries.list(),
 	);
 
+	const handleContactClick = () => {
+		setTimeout(() => {
+			document.getElementById("contact-form")?.scrollIntoView({
+				behavior: "smooth",
+				block: "start",
+			});
+		}, 100);
+	};
+
 	return (
 		<nav className="sticky hidden min-h-screen w-64 flex-col gap-10 px-10 py-14 md:flex">
 			<Link href="/">
@@ -110,10 +119,23 @@ export function SidebarIndex() {
 				<Link href="/about" className="uppercase">
 					A propos
 				</Link>
-				<Link href="/contact" className="uppercase">
+
+				<button
+					type="button"
+					onClick={handleContactClick}
+					className="text-left uppercase hover:underline"
+				>
 					Contact
-				</Link>
-				<Link href="/instagram" className="uppercase">
+				</button>
+
+				<Link
+					href={
+						"https://www.instagram.com/paulkrulic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+					}
+					target="_blank"
+					rel="noopener noreferrer"
+					className="text-left uppercase hover:underline"
+				>
 					Instagram
 				</Link>
 			</div>

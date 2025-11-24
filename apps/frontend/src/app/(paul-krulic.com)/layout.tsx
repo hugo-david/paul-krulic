@@ -24,7 +24,6 @@ export default async function Layout({ children }: Props) {
 						<div className="h-px bg-primary-500" />
 						<ContactForm />
 						<Footer />
-						{/*<div className="mt-4 border border-t-primary-500">Footer</div>*/}
 					</div>
 				</main>
 			</div>

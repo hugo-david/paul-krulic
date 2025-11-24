@@ -38,6 +38,16 @@ export function Navbar() {
 	const [isOpen, setIsOpen] = useState(false);
 	const navRef = useRef<HTMLElement>(null);
 
+	const handleContactClick = () => {
+		setIsOpen(false);
+		setTimeout(() => {
+			document.getElementById("contact-form")?.scrollIntoView({
+				behavior: "smooth",
+				block: "start",
+			});
+		}, 100);
+	};
+
 	useEffect(() => {
 		const handleClickOutside = (event: MouseEvent) => {
 			if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -81,14 +91,25 @@ export function Navbar() {
 				style={{ borderTop: "0.5px solid" }}
 			>
 				<ul className="flex flex-col gap-2 p-4 font-medium">
-					{path.map((path) => (
-						<li key={path.name}>
-							<Link
-								href={path.href}
-								target={path.name === "Instagram" ? "_blank" : "_self"}
-							>
-								{path.name}
-							</Link>
+					{path.map((item) => (
+						<li key={item.name}>
+							{item.name === "Contact" ? (
+								<button
+									type="button"
+									onClick={handleContactClick}
+									className="text-left"
+								>
+									{item.name}
+								</button>
+							) : (
+								<Link
+									href={item.href}
+									target={item.name === "Instagram" ? "_blank" : "_self"}
+									onClick={() => setIsOpen(false)}
+								>
+									{item.name}
+								</Link>
+							)}
 						</li>
 					))}
 				</ul>

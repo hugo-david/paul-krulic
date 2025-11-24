@@ -4,10 +4,16 @@ const nextConfig: NextConfig = {
 	/* config options here */
 	images: {
 		remotePatterns: [
-			new URL(
-				`${process.env.NEXT_PUBLIC_BASE_API_URL}/**` ||
-					"http://localhost:1337/**",
-			),
+			{
+				protocol: "http",
+				hostname: process.env.NEXT_PUBLIC_API_URL || "localhost",
+				pathname: "/**",
+			},
+			{
+				protocol: "https",
+				hostname: "methodical-duck-ca2f6d2bfe.media.strapiapp.com",
+				pathname: "/**",
+			},
 		],
 	},
 };

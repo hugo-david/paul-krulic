@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { div as MotionDiv } from "motion/react-m";
 import Image from "next/image";
 import Link from "next/link";
 import { workQueries } from "@/src/queries/work/queries";
@@ -19,22 +20,32 @@ export default function PinnedWorks() {
 	if (!pinned) return null;
 
 	return (
-		<Link href={`/works/${pinned.documentId}`} className="md:-mr-6 space-y-3">
-			<Image
-				src={getStrapiMediaUrl(pinned.cover_image.url)}
-				alt="Paul Krulic"
-				width={1200}
-				height={400}
-				className="h-auto max-h-[500px] w-full object-cover"
-			/>
-			<div className="flex gap-4 text-sm md:text-base">
-				<p className="text-primary-500 uppercase hover:underline">
-					{pinned.title}
-				</p>
-				<p className="text-primary-500 uppercase hover:underline">
-					{pinned.date}
-				</p>
-			</div>
-		</Link>
+		<MotionDiv
+			initial={{ opacity: 0, y: 20 }}
+			animate={{ opacity: 0.9, y: 0 }}
+			transition={{
+				duration: 0.5,
+				ease: [0.25, 0.1, 0.25, 1],
+			}}
+			className="md:-mr-6 space-y-3"
+		>
+			<Link href={`/works/${pinned.documentId}`}>
+				<Image
+					src={getStrapiMediaUrl(pinned.cover_image.url)}
+					alt="Paul Krulic"
+					width={1200}
+					height={400}
+					className="h-auto max-h-[500px] w-full object-cover"
+				/>
+				<div className="flex gap-4 text-sm md:text-base">
+					<p className="text-primary-500 uppercase hover:underline">
+						{pinned.title}
+					</p>
+					<p className="text-primary-500 uppercase hover:underline">
+						{pinned.date}
+					</p>
+				</div>
+			</Link>
+		</MotionDiv>
 	);
 }

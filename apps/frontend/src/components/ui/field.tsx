@@ -1,5 +1,4 @@
 import { Field as BaseUiField } from "@base-ui-components/react";
-import type { AnyFieldApi } from "@tanstack/react-form";
 import { cn } from "@/utils/cn";
 
 export type FieldProps = BaseUiField.Root.Props;
@@ -45,24 +44,18 @@ function Description(props: DescriptionProps) {
 	);
 }
 
-export type ErrorProps = BaseUiField.Error.Props & { field: AnyFieldApi };
+export type ErrorProps = BaseUiField.Error.Props;
 
 // biome-ignore lint/suspicious/noShadowRestrictedNames: This is a valid name
 function Error(props: ErrorProps) {
-	const { className, field, children, ...rest } = props;
+	const { className, ...rest } = props;
 
 	return (
-		<>
-			{field.state.meta.isTouched && !field.state.meta.isValid ? (
-				<BaseUiField.Error
-					match={true}
-					className={cn("text-red-500 text-xs", className)}
-					{...rest}
-				>
-					{children || field.state.meta.errors.map((e) => e.message).join(", ")}
-				</BaseUiField.Error>
-			) : null}
-		</>
+		<BaseUiField.Error
+			match={true}
+			className={cn("text-red-500 text-xs", className)}
+			{...rest}
+		/>
 	);
 }
 

@@ -1,33 +1,27 @@
 {
-  "kind": "singleType",
-  "collectionName": "contacts",
-  "info": {
-    "singularName": "contact",
-    "pluralName": "contacts",
-    "displayName": "Contact"
-  },
-  "options": {
-    "draftAndPublish": true
-  },
-  "pluginOptions": {},
-  "attributes": {
-    "left_image": {
-      "type": "media",
-      "multiple": false,
-      "required": true,
-      "allowedTypes": [
-        "images",
-        "files"
-      ]
-    },
-    "right_image": {
-      "type": "media",
-      "multiple": false,
-      "required": true,
-      "allowedTypes": [
-        "images",
-        "files"
-      ]
-    }
-  }
+	"kind": "singleType",
+	"collectionName": "contacts",
+	"info": {
+		"singularName": "contact",
+		"pluralName": "contacts",
+		"displayName": "Contact"
+	},
+	"options": {
+		"draftAndPublish": true
+	},
+	"pluginOptions": {},
+	"attributes": {
+		"left_image": {
+			"type": "media",
+			"multiple": false,
+			"required": true,
+			"allowedTypes": ["images", "files"]
+		},
+		"right_image": {
+			"type": "media",
+			"multiple": false,
+			"required": true,
+			"allowedTypes": ["images", "files"]
+		}
+	}
 }

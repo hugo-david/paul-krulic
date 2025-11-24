@@ -5,8 +5,8 @@
 		"build": "turbo run build",
 		"dev": "turbo run dev",
 		"tsc": "turbo run check-types",
-		"lint-format": "biome check",
-		"lint-format:fix": "biome check --fix"
+		"biome": "biome check",
+		"biome:fix": "biome check --fix"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.7",

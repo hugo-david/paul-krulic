@@ -1,9 +1,20 @@
 import Link from "next/link";
-import { Tooltip } from "../ui/tooltip";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export function Footer() {
 	return (
 		<footer className="flex w-full flex-wrap justify-around gap-2 border-t border-t-primary-500 bg-white py-4 text-primary-500">
+			<Link
+				href={
+					"https://www.instagram.com/paulkrulic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+				}
+				target="_blank"
+				rel="noopener noreferrer"
+				className="text-sm"
+			>
+				Instagram
+			</Link>
+
 			<Tooltip>
 				<Tooltip.Trigger>
 					<p className="text-sm">E-mail</p>
@@ -17,17 +28,6 @@ export function Footer() {
 				</Tooltip.Trigger>
 				<Tooltip.Content>06 38 93 26 66</Tooltip.Content>
 			</Tooltip>
-
-			<Link
-				href={
-					"https://www.instagram.com/paulkrulic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-				}
-				target="_blank"
-				rel="noopener noreferrer"
-				className="text-sm"
-			>
-				Instagram
-			</Link>
 
 			<p className="text-sm">Webdesign : Pauline Noël</p>
 

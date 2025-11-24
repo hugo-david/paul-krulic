@@ -3,7 +3,6 @@
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useContactForm } from "@/features/contact/hooks/use-form";
-import { Field } from "@/src/components/ui/field";
 import { Skeleton } from "@/src/components/ui/skeleton";
 import { contactQueries } from "@/src/queries/contact/queries";
 import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
@@ -34,7 +33,6 @@ export function ContactForm() {
 				</div>
 			)}
 
-			{/* form */}
 			<form
 				onSubmit={handleSubmit}
 				noValidate
@@ -42,50 +40,34 @@ export function ContactForm() {
 			>
 				<form.AppField
 					name="full_name"
-					children={(field) => (
-						<Field invalid={!field.state.meta.isValid}>
-							<field.Input placeholder="Votre nom*" />
-							<Field.Error field={field} />
-						</Field>
-					)}
+					children={(field) => <field.Textfield placeholder="Votre nom*" />}
 				/>
 
 				<form.AppField
 					name="email"
-					children={(field) => (
-						<Field invalid={!field.state.meta.isValid}>
-							<field.Input placeholder="Votre email*" />
-							<Field.Error field={field} />
-						</Field>
-					)}
+					children={(field) => <field.Textfield placeholder="Votre email*" />}
 				/>
 
 				<form.AppField
 					name="phone"
 					children={(field) => (
-						<Field invalid={!field.state.meta.isValid}>
-							<field.Input placeholder="Votre numéro de téléphone" />
-							<Field.Error field={field} />
-						</Field>
+						<field.Textfield placeholder="Votre numéro de téléphone" />
 					)}
 				/>
 
 				<form.AppField
 					name="message"
 					children={(field) => (
-						<Field invalid={!field.state.meta.isValid}>
-							<field.Textarea
-								placeholder="Votre message*"
-								aria-invalid={!field.state.meta.isValid}
-							/>
-							<Field.Error field={field} />
-						</Field>
+						<field.TextAreaField
+							placeholder="Votre message*"
+							aria-invalid={!field.state.meta.isValid}
+						/>
 					)}
 				/>
 
 				<div className="mt-auto ml-auto">
 					<form.AppForm>
-						<form.SubscribeButton label="Envoyer" />
+						<form.SubmitButton label="Envoyer" />
 					</form.AppForm>
 				</div>
 			</form>

@@ -27,7 +27,7 @@ export function SidebarIndex() {
 	};
 
 	return (
-		<nav className="sticky hidden min-h-screen w-64 flex-col gap-10 px-10 py-14 md:flex">
+		<nav className="sticky top-0 z-0 hidden min-h-screen w-64 flex-col gap-10 px-10 py-14 md:flex">
 			<Link href="/">
 				<Image src="/image/logo.webp" alt="Logo" width={180} height={50} />
 			</Link>

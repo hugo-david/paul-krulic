@@ -1,93 +1,45 @@
 import { Collapsible as BaseUICollapsible } from "@base-ui-components/react";
-import { AnimatePresence, domAnimation, LazyMotion, m } from "motion/react";
-import {
-	createContext,
-	type PropsWithChildren,
-	useContext,
-	useState,
-} from "react";
+import type { PropsWithChildren } from "react";
+import { cn } from "@/utils/cn";
 
-const CollapsibleContext = createContext<{
-	isOpen: boolean;
-}>({ isOpen: false });
-
-export function Collapsible({
-	children,
-	onOpenChange,
-	...props
-}: PropsWithChildren<BaseUICollapsible.Root.Props>) {
-	const [isOpen, setIsOpen] = useState(
-		props.defaultOpen ?? props.open ?? false,
-	);
-
-	const handleOpenChange = (
-		open: boolean,
-		event: BaseUICollapsible.Root.ChangeEventDetails,
-	) => {
-		setIsOpen(open);
-		onOpenChange?.(open, event);
-	};
-
+export function Collapsible(
+	props: PropsWithChildren<BaseUICollapsible.Root.Props>,
+) {
 	return (
-		<CollapsibleContext.Provider value={{ isOpen }}>
-			<BaseUICollapsible.Root
-				className={"flex w-full items-center justify-center text-primary-500"}
-				onOpenChange={handleOpenChange}
-				{...props}
-			>
-				{children}
-			</BaseUICollapsible.Root>
-		</CollapsibleContext.Provider>
+		<BaseUICollapsible.Root
+			className="flex w-full items-center justify-center text-primary-500"
+			{...props}
+		/>
 	);
 }
 
-function CollapsibleTrigger({
-	children,
-	...props
-}: PropsWithChildren<BaseUICollapsible.Trigger.Props>) {
+function CollapsibleTrigger(
+	props: PropsWithChildren<BaseUICollapsible.Trigger.Props>,
+) {
+	const { className, ...otherProps } = props;
 	return (
 		<BaseUICollapsible.Trigger
-			className="cursor-pointer text-primary-500"
-			{...props}
-		>
-			{children}
-		</BaseUICollapsible.Trigger>
+			className={cn("group cursor-pointer text-primary-500", className)}
+			{...otherProps}
+		/>
 	);
 }
 
-function CollapsibleContent({
-	children,
-	...props
-}: PropsWithChildren<BaseUICollapsible.Panel.Props>) {
-	const { isOpen } = useContext(CollapsibleContext);
-
+function CollapsibleContent(
+	props: PropsWithChildren<BaseUICollapsible.Panel.Props>,
+) {
+	const { className, ...otherProps } = props;
 	return (
-		<LazyMotion features={domAnimation}>
-			<AnimatePresence initial={false}>
-				{isOpen && (
-					<BaseUICollapsible.Panel
-						keepMounted={true}
-						className={"mt-2 overflow-hidden"}
-						{...props}
-						render={
-							<m.div
-								initial={{ opacity: 0, height: 0, y: -10 }}
-								animate={{ opacity: 1, height: "auto", y: 0 }}
-								exit={{ opacity: 0, height: 0, y: -10 }}
-								transition={{
-									duration: 0.25,
-									ease: "easeInOut",
-									height: { duration: 0.2 },
-								}}
-								className="flex flex-col gap-1"
-							/>
-						}
-					>
-						{children}
-					</BaseUICollapsible.Panel>
-				)}
-			</AnimatePresence>
-		</LazyMotion>
+		<BaseUICollapsible.Panel
+			className={cn(
+				"mt-2 flex h-[var(--collapsible-panel-height)] flex-col gap-1 overflow-hidden transition-all duration-250 ease-in-out",
+				"data-[ending-style]:h-0 data-[starting-style]:h-0",
+				"data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+				"data-[ending-style]:translate-y-[-10px] data-[starting-style]:translate-y-[-10px]",
+				className,
+			)}
+			{...otherProps}
+		/>
 	);
 }
 

@@ -26,6 +26,7 @@
 			"@/components/*": ["./src/components/*"],
 			"@/utils/*": ["./src/utils/*"],
 			"@/libs/*": ["./src/libs/*"],
+			"@/types/*": ["./src/types/*"],
 			"@/providers/*": ["./src/providers/*"],
 			"react": ["./node_modules/@types/react"]
 		}

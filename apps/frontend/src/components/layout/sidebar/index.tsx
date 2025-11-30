@@ -17,6 +17,10 @@ export function SidebarIndex() {
 		textQueries.list(),
 	);
 
+	// const {data: exhibitions, isPending: isExhibitionsPending} = useQuery(
+	// 	workQueries.exhibitions(),
+	// );
+
 	const handleContactClick = () => {
 		setTimeout(() => {
 			document.getElementById("contact-form")?.scrollIntoView({

@@ -1,5 +1,5 @@
-import type { StrapiImage } from "@/src/types/image";
-import type { StrapiBaseTypeResponse } from "./strapi";
+import type { StrapiImage } from "@/types/image";
+import type { StrapiBaseTypeResponse } from "@/types/strapi";
 
 export type WorkTypeResponse = StrapiBaseTypeResponse<Work[]>;
 

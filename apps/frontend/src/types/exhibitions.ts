@@ -10,14 +10,14 @@ export type ExhibitionMenuTypeResponse = StrapiBaseTypeResponse<
 export type ExhibitionIndexType = StrapiBaseTypeResponse<
 	Pick<
 		Exhibition,
-		"main_image" | "id" | "documentId" | "title" | "date" | "description"
+		"main_picture" | "id" | "documentId" | "title" | "date" | "description"
 	>[]
 >;
 
 export type Exhibition = {
 	id: number;
 	documentId: string;
-	main_image: StrapiImage;
+	main_picture: StrapiImage;
 	title: string;
 	date: string;
 	description: string;

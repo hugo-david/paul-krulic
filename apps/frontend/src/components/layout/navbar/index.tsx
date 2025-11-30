@@ -14,7 +14,7 @@ const path = [
 	},
 	{
 		name: "Expositions",
-		href: "/expositions",
+		href: "/exhibitions",
 	},
 	{
 		name: "Textes",

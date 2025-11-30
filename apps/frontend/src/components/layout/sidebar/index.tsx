@@ -105,7 +105,7 @@ export function SidebarIndex() {
 									{text.title}
 								</Link>
 							))}
-							<Link href="/texts" className={seeMoreLinkClassname}>
+							<Link href="/exhibitions" className={seeMoreLinkClassname}>
 								Voir plus
 							</Link>
 						</Collapsible.Content>

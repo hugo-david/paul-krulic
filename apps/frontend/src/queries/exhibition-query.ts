@@ -61,13 +61,18 @@ export const exhibitionQueries = {
 	index: () => {
 		const q = qs.stringify(
 			{
-				fields: ["id", "documentId", "main_image", "title", "description"],
+				fields: ["id", "documentId", "title", "description"],
+				populate: {
+					main_picture: {
+						fields: ["url", "alternativeText", "width", "height"],
+					},
+				},
 			},
 			{ encodeValuesOnly: true },
 		);
 
 		return queryOptions({
-			queryKey: ["exhibitions"],
+			queryKey: ["exhibitions", q],
 			queryFn: async () => {
 				return await clientApi
 					.get(`exhibitions?${q}`)

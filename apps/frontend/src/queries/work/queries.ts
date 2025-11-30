@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
-import { clientApi } from "@/src/libs/api-client";
-import { workQs } from "@/src/queries/work/qs";
+import { clientApi } from "@/libs/api-client";
+import { workQs } from "@/queries/work/qs";
 import type {
 	WorkHomeFilteredByType,
 	WorkMenuTypeResponse,

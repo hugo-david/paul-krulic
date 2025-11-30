@@ -1,13 +1,13 @@
 import type { StrapiImage } from "@/types/image";
 import type { StrapiBaseTypeResponse } from "@/types/strapi";
 
-export type ExhibitionTypeResponse = StrapiBaseTypeResponse<Exhibition[]>;
+export type ExhibitionShowTypeResponse = StrapiBaseTypeResponse<Exhibition>;
 
-export type WorkMenuTypeResponse = StrapiBaseTypeResponse<
-	Pick<Exhibition, "documentId" | "title">[]
+export type ExhibitionMenuTypeResponse = StrapiBaseTypeResponse<
+	Pick<Exhibition, "documentId" | "title" | "createdAt">[]
 >;
 
-export type ExhibitionCardType = StrapiBaseTypeResponse<
+export type ExhibitionIndexType = StrapiBaseTypeResponse<
 	Pick<
 		Exhibition,
 		"main_image" | "id" | "documentId" | "title" | "date" | "description"

@@ -28,6 +28,7 @@
 			"@/libs/*": ["./src/libs/*"],
 			"@/types/*": ["./src/types/*"],
 			"@/providers/*": ["./src/providers/*"],
+			"@/queries/*": ["./src/queries/*"],
 			"react": ["./node_modules/@types/react"]
 		}
 	},

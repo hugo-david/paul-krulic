@@ -5,21 +5,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
+import { exhibitionQueries } from "@/queries/exhibition-query";
 import { textQueries } from "@/src/queries/text-query";
 import { workQueries } from "@/src/queries/work/queries";
 
+const seeMoreLinkClassname =
+	"mt-1 mb-4 font-semibold text-secondary-500 text-xs underline";
+const itemLinkClassname = "text-secondary-500 text-xs hover:underline";
+
 export function SidebarIndex() {
-	const { data: works, isPending: isWorksPending } = useQuery(
+	const { data: works, isPending: isWorkPending } = useQuery(
 		workQueries.menu(),
 	);
-
-	const { data: texts, isPending: isTextsPending } = useQuery(
+	const { data: texts, isPending: isTextPending } = useQuery(
 		textQueries.list(),
 	);
-
-	// const {data: exhibitions, isPending: isExhibitionsPending} = useQuery(
-	// 	workQueries.exhibitions(),
-	// );
+	const { data: exhibitions, isPending: isExhibitionPending } = useQuery(
+		exhibitionQueries.menu(),
+	);
 
 	const handleContactClick = () => {
 		setTimeout(() => {
@@ -37,7 +40,7 @@ export function SidebarIndex() {
 			</Link>
 
 			<div className="flex flex-col gap-1.5">
-				{isWorksPending ? (
+				{isWorkPending ? (
 					<Skeleton className="h-4 w-full" />
 				) : (
 					<Collapsible className="w-full">
@@ -49,22 +52,19 @@ export function SidebarIndex() {
 								<Link
 									key={work.documentId}
 									href={`/works/${work.documentId}`}
-									className="text-secondary-500 text-xs hover:underline"
+									className={itemLinkClassname}
 								>
 									{work.title}
 								</Link>
 							))}
-							<Link
-								href="/works"
-								className="mt-1 font-semibold text-secondary-500 text-xs underline"
-							>
+							<Link href="/works" className={seeMoreLinkClassname}>
 								Voir plus
 							</Link>
 						</Collapsible.Content>
 					</Collapsible>
 				)}
 
-				{isTextsPending ? (
+				{isTextPending ? (
 					<Skeleton className="h-4 w-full" />
 				) : (
 					<Collapsible className="w-full">
@@ -76,47 +76,41 @@ export function SidebarIndex() {
 								<Link
 									key={text.id}
 									href={`/texts/${text.documentId}`}
-									className="text-secondary-500 text-xs hover:underline"
+									className={itemLinkClassname}
 								>
 									{text.title}
 								</Link>
 							))}
-							<Link
-								href="/texts"
-								className="mt-1 font-semibold text-secondary-500 text-xs underline"
-							>
+							<Link href="/texts" className={seeMoreLinkClassname}>
 								Voir plus
 							</Link>
 						</Collapsible.Content>
 					</Collapsible>
 				)}
 
-				{/*{isExpositionsPending ? (
+				{isExhibitionPending ? (
 					<Skeleton className="h-6 w-full" />
 				) : (
 					<Collapsible className="w-full">
 						<Collapsible.Trigger className="cursor-pointer font-medium uppercase">
-						Expositions
+							Expositions
 						</Collapsible.Trigger>
 						<Collapsible.Content>
-							{expositions?.data.map((text) => (
+							{exhibitions?.data.map((text) => (
 								<Link
-									key={text.id}
-									href={`/texts/${text.id}`}
-									className="text-secondary-500 text-xs hover:underline"
+									key={text.documentId}
+									href={`/texts/${text.documentId}`}
+									className={itemLinkClassname}
 								>
 									{text.title}
 								</Link>
 							))}
-							<Link
-								href="/texts"
-								className="mt-1 font-semibold text-secondary-500 text-xs underline"
-							>
+							<Link href="/texts" className={seeMoreLinkClassname}>
 								Voir plus
 							</Link>
 						</Collapsible.Content>
 					</Collapsible>
-				)}*/}
+				)}
 			</div>
 
 			<div className="flex flex-col gap-1.5">

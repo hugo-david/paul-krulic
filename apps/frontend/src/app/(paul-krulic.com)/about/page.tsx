@@ -10,7 +10,7 @@ export default async function AboutPage() {
 
 	await client.prefetchQuery({
 		queryKey: aboutQueries.list().queryKey,
-		queryFn: async () => aboutApi.list(),
+		queryFn: () => aboutApi.list(),
 	});
 
 	return (

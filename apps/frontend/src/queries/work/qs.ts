@@ -32,7 +32,13 @@ export const workQs = {
 	menu: () => {
 		return qs.stringify(
 			{
-				fields: ["id", "title", "documentId"],
+				fields: ["id", "title", "documentId", "createdAt"],
+				sort: ["createdAt:desc"],
+				pagination: {
+					start: 0,
+					limit: 5,
+					withCount: true,
+				},
 			},
 			{ encodeValuesOnly: true },
 		);

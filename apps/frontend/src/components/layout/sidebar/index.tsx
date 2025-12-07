@@ -34,7 +34,7 @@ export function SidebarIndex() {
 	};
 
 	return (
-		<nav className="sticky top-0 z-0 hidden min-h-screen w-64 flex-col gap-10 px-10 py-14 md:flex">
+		<nav className="z-0 hidden w-64 flex-col gap-10 px-10 py-14 md:flex">
 			<Link href="/">
 				<Image src="/image/logo.webp" alt="Logo" width={180} height={50} />
 			</Link>
@@ -96,13 +96,13 @@ export function SidebarIndex() {
 							Expositions
 						</Collapsible.Trigger>
 						<Collapsible.Content>
-							{exhibitions?.data.map((text) => (
+							{exhibitions?.data.map((exposition) => (
 								<Link
-									key={text.documentId}
-									href={`/texts/${text.documentId}`}
+									key={exposition.documentId}
+									href={`/exhibitions/${exposition.documentId}`}
 									className={itemLinkClassname}
 								>
-									{text.title}
+									{exposition.title}
 								</Link>
 							))}
 							<Link href="/exhibitions" className={seeMoreLinkClassname}>
@@ -114,7 +114,7 @@ export function SidebarIndex() {
 			</div>
 
 			<div className="flex flex-col gap-1.5">
-				<Link href="/about" className="uppercase">
+				<Link href="/about" className="uppercase hover:underline">
 					A propos
 				</Link>
 

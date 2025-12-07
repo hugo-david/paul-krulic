@@ -40,7 +40,7 @@ export const exhibitionQueries = {
 		});
 	},
 
-	show: (documentId: string) => {
+	show: ({ documentId }: { documentId: string }) => {
 		const q = qs.stringify(
 			{
 				populate: "*",

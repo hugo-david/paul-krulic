@@ -11,7 +11,7 @@ export function ExhibitionCard({ exhibition }: ExhibitionCardProps) {
 	return (
 		<div className="flex w-full flex-col gap-2 md:w-80">
 			{exhibition.main_picture && (
-				<Link href={`/texts/${exhibition.documentId}`}>
+				<Link href={`/exhibitions/${exhibition.documentId}`}>
 					<div className="relative aspect-[4/3] w-full overflow-hidden">
 						<Image
 							src={getStrapiMediaUrl(exhibition.main_picture.url)}

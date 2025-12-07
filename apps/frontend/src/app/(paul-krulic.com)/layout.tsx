@@ -15,17 +15,19 @@ export default async function Layout({ children }: Props) {
 
 	return (
 		<HydrationBoundary state={dehydrate(client)}>
-			<div className="md:grid md:grid-cols-[auto_1fr]">
+			<div className="min-h-screen md:grid md:grid-cols-[auto_1fr] md:gap-y-24">
 				<Navbar />
 				<SidebarIndex />
-				<main className="space-y-24 px-3 md:pr-6">
-					{children}
-					<div className="md:-ml-72 md:-mr-6 space-y-6">
-						<div className="h-px bg-primary-500" />
-						<ContactForm />
-						<Footer />
-					</div>
+
+				<main className="flex min-h-screen flex-col px-3 md:pr-6">
+					<div className="flex-1">{children}</div>
 				</main>
+
+				<section className="mt-24 space-y-6 px-3 md:col-span-2 md:mt-0 md:px-0">
+					<div className="h-px bg-primary-500" />
+					<ContactForm />
+					<Footer />
+				</section>
 			</div>
 		</HydrationBoundary>
 	);

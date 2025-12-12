@@ -32,5 +32,6 @@
 	"strapi": {
 		"uuid": "0216d7c3-c847-4215-999b-c9ede57e2a5b",
 		"installId": "cee97a72925f6bd099fedb2d3ab6f8622d655880e4a0b0fddfad1fd066b87cac"
-	}
+	},
+	"packageManager": "pnpm@10.18.1"
 }

@@ -1,0 +1,49 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { WorkCoverImage } from "@/features/works/components/cover-image";
+import { WorkGallery } from "@/features/works/components/gallery";
+import { WorkSectionTextImageLeft } from "@/features/works/components/text-image-left";
+import { WorkSectionTextImageRight } from "@/features/works/components/text-image-right";
+import { WorkSectionTextOnly } from "@/features/works/components/text-only";
+import { workQueries } from "@/src/queries/work/queries";
+
+export function ShowWork({ workId }: { workId: string }) {
+	const { data: work } = useQuery(workQueries.show({ workId }));
+
+	return (
+		<div className="space-y-20">
+			<WorkCoverImage workId={workId} />
+
+			{/* global info only available on mobile */}
+			<div className="space-y-4 px-3 md:hidden">
+				<h1 className="font-semibold text-2xl uppercase">{work?.data.title}</h1>
+				<p className="text-sm">{work?.data.date}</p>
+				<p className="text-sm">{work?.data.description}</p>
+			</div>
+
+			<div className="mt-12 space-y-12 md:space-y-20">
+				{work?.data?.section?.map((section) => {
+					if (section.__component === "section.text-only") {
+						return <WorkSectionTextOnly key={section.id} section={section} />;
+					}
+
+					if (section.__component === "section.text-image") {
+						if (section.image_position === "left") {
+							return (
+								<WorkSectionTextImageLeft key={section.id} section={section} />
+							);
+						}
+						return (
+							<WorkSectionTextImageRight key={section.id} section={section} />
+						);
+					}
+
+					return null;
+				})}
+			</div>
+
+			<WorkGallery workId={workId} />
+		</div>
+	);
+}

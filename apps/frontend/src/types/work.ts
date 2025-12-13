@@ -1,7 +1,8 @@
 import type { StrapiImage } from "@/types/image";
 import type { StrapiBaseTypeResponse } from "@/types/strapi";
 
-export type WorkTypeResponse = StrapiBaseTypeResponse<Work[]>;
+export type WorksTypeResponse = StrapiBaseTypeResponse<Work[]>;
+export type WorkTypeResponse = StrapiBaseTypeResponse<Work>;
 
 export type WorkMenuTypeResponse = StrapiBaseTypeResponse<
 	Pick<Work, "documentId" | "title">[]

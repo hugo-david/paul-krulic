@@ -1,9 +1,15 @@
 "use client";
 
+import { div as MotionDiv } from "motion/react-m";
 import Image from "next/image";
 import { processor } from "@/src/libs/remark";
 import type { TextImageSectionType } from "@/src/types/work";
 import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
+
+const imageVariant = {
+	closed: { opacity: 0, scale: 0.95, y: 20 },
+	open: { opacity: 1, scale: 1, y: 0 },
+};
 
 export function WorkSectionTextImageRight({
 	section,
@@ -27,13 +33,24 @@ export function WorkSectionTextImageRight({
 			</div>
 
 			<div className="md:h-auto md:w-1/2">
-				<Image
-					src={getStrapiMediaUrl(section.image.url)}
-					alt={section.image.alternativeText || section.title || ""}
-					width={section.image.width}
-					height={section.image.height}
-					className="h-full w-full object-cover"
-				/>
+				<MotionDiv
+					variants={imageVariant}
+					initial="closed"
+					whileInView="open"
+					viewport={{ once: true, margin: "-100px" }}
+					transition={{
+						duration: 0.2,
+						ease: [0.25, 0.1, 0.25, 1],
+					}}
+				>
+					<Image
+						src={getStrapiMediaUrl(section.image.url)}
+						alt={section.image.alternativeText || section.title || ""}
+						width={section.image.width}
+						height={section.image.height}
+						className="h-full w-full object-cover"
+					/>
+				</MotionDiv>
 			</div>
 		</div>
 	);

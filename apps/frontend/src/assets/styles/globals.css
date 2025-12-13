@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./markdown.css";
+@import "tw-animate-css";
 
 @layer base {
 	body {

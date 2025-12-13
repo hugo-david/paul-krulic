@@ -21,7 +21,7 @@ export function WorkCoverImage({ workId }: { workId: string }) {
 				priority
 			/>
 
-			<div className="absolute right-10 bottom-0 hidden bg-white p-8 md:block md:max-w-md">
+			<div className="absolute right-5 bottom-0 hidden bg-white p-8 md:block md:max-w-md">
 				<div className="space-y-4">
 					<h1 className="font-semibold text-2xl uppercase md:text-3xl">
 						{work.data.title}

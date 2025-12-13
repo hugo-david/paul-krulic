@@ -12,17 +12,17 @@ export function ShowWork({ workId }: { workId: string }) {
 	const { data: work } = useQuery(workQueries.show({ workId }));
 
 	return (
-		<div className="space-y-20">
+		<div className="space-y-5 md:space-y-20">
 			<WorkCoverImage workId={workId} />
 
 			{/* global info only available on mobile */}
-			<div className="space-y-4 px-3 md:hidden">
+			<div className="space-y-4 bg-neutral-100 p-3 md:hidden">
 				<h1 className="font-semibold text-2xl uppercase">{work?.data.title}</h1>
 				<p className="text-sm">{work?.data.date}</p>
 				<p className="text-sm">{work?.data.description}</p>
 			</div>
 
-			<div className="mt-12 space-y-12 md:space-y-20">
+			<div className="space-y-12 md:mt-12 md:space-y-20">
 				{work?.data?.section?.map((section) => {
 					if (section.__component === "section.text-only") {
 						return <WorkSectionTextOnly key={section.id} section={section} />;

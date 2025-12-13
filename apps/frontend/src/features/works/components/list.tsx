@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { WorkCard } from "@/features/works/card";
+import { WorkCard } from "@/features/works/components/card";
 import { workQueries } from "@/src/queries/work/queries";
 
 export function WorkList() {

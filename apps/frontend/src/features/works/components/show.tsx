@@ -16,7 +16,7 @@ export function ShowWork({ workId }: { workId: string }) {
 			<WorkCoverImage workId={workId} />
 
 			{/* global info only available on mobile */}
-			<div className="space-y-4 bg-neutral-100 p-3 md:hidden">
+			<div className="space-y-4 bg-neutral-100 p-6 md:hidden">
 				<h1 className="font-semibold text-2xl uppercase">{work?.data.title}</h1>
 				<p className="text-sm">{work?.data.date}</p>
 				<p className="text-sm">{work?.data.description}</p>

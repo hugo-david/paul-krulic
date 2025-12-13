@@ -629,7 +629,7 @@ export interface ApiWorkWork extends Struct.CollectionTypeSchema {
     pinnedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
     section: Schema.Attribute.DynamicZone<
-      ['section.text-only', 'section.text-image']
+      ['section.text-only', 'section.text-image', 'section.pinned-section']
     >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     type: Schema.Attribute.Enumeration<

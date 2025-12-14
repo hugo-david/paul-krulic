@@ -76,7 +76,7 @@ export function Navbar() {
 
 				<Button
 					variant="ghost"
-					size="icon-sm"
+					size="icon-md"
 					onClick={() => setIsOpen(!isOpen)}
 				>
 					<MenuIcon className="h-6 w-6" />

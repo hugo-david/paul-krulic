@@ -10,7 +10,6 @@ type WorkCardProps = {
 export function WorkCard({ work }: WorkCardProps) {
 	return (
 		<div className="flex w-full flex-col gap-2 md:w-80">
-			<div className="w-4 border border-primary-500 border-t-px" />
 			<Link
 				href={`/works/${work.documentId}`}
 				className="flex flex-col justify-center"

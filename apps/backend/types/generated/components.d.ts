@@ -1,5 +1,30 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface SectionPinnedSection extends Struct.ComponentSchema {
+  collectionName: 'components_section_pinned_sections';
+  info: {
+    displayName: 'Pinned Section';
+    icon: 'pin';
+  };
+  attributes: {
+    content: Schema.Attribute.Text & Schema.Attribute.Required;
+    exhibition_url: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images' | 'files'>;
+  };
+}
+
+export interface SectionPinnedTextImage extends Struct.ComponentSchema {
+  collectionName: 'components_section_pinned_text_images';
+  info: {
+    displayName: 'Pinned Text Image';
+    icon: 'pin';
+  };
+  attributes: {
+    content: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+  };
+}
+
 export interface SectionTextBiography extends Struct.ComponentSchema {
   collectionName: 'components_section_text_biographies';
   info: {
@@ -46,6 +71,8 @@ export interface SectionTextOnly extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'section.pinned-section': SectionPinnedSection;
+      'section.pinned-text-image': SectionPinnedTextImage;
       'section.text-biography': SectionTextBiography;
       'section.text-image': SectionTextImage;
       'section.text-only': SectionTextOnly;

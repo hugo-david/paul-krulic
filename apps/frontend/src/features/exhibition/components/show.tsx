@@ -1,10 +1,16 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { div as MotionDiv } from "motion/react-m";
 import Image from "next/image";
 import { exhibitionQueries } from "@/queries/exhibition-query";
 import { Skeleton } from "@/src/components/ui/skeleton";
 import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
+
+export const cardVariant = {
+	closed: { opacity: 0, scale: 0.95, y: 20 },
+	open: { opacity: 0.9, scale: 1, y: 0 },
+};
 
 export function ExhibitionComponent({
 	exhibitionId,
@@ -22,7 +28,16 @@ export function ExhibitionComponent({
 	return (
 		<div className="w-full space-y-11 py-6">
 			{mainPicture && (
-				<div className="relative h-80 w-full md:w-1/3">
+				<MotionDiv
+					variants={cardVariant}
+					initial="closed"
+					animate="open"
+					transition={{
+						duration: 0.2,
+						ease: [0.25, 0.1, 0.25, 1],
+					}}
+					className="relative h-80 w-full md:w-1/3"
+				>
 					<Image
 						src={getStrapiMediaUrl(mainPicture.url)}
 						alt={mainPicture.alternativeText || exhibition.data.title}
@@ -30,7 +45,7 @@ export function ExhibitionComponent({
 						className="object-cover"
 						sizes="33vw"
 					/>
-				</div>
+				</MotionDiv>
 			)}
 
 			{isPendingExhibition ? (
@@ -45,8 +60,19 @@ export function ExhibitionComponent({
 
 			{images && images.length > 0 && (
 				<div className="flex flex-col gap-16 md:flex-row">
-					{images.map((image) => (
-						<div key={image.id} className="relative h-80 w-full md:w-1/2">
+					{images.map((image, index) => (
+						<MotionDiv
+							key={image.id}
+							variants={cardVariant}
+							initial="closed"
+							animate="open"
+							transition={{
+								duration: 0.2,
+								ease: [0.25, 0.1, 0.25, 1],
+								delay: index * 0.1,
+							}}
+							className="relative h-80 w-full md:w-1/2"
+						>
 							<Image
 								src={getStrapiMediaUrl(image.url)}
 								alt={image.alternativeText || ""}
@@ -54,7 +80,7 @@ export function ExhibitionComponent({
 								className="object-cover"
 								sizes="(max-width: 768px) 100vw, 50vw"
 							/>
-						</div>
+						</MotionDiv>
 					))}
 				</div>
 			)}
@@ -88,8 +114,19 @@ export function ExhibitionComponent({
 
 			{remainingImages && remainingImages.length > 0 && (
 				<div className="flex flex-wrap gap-16">
-					{remainingImages.map((image) => (
-						<div key={image.id} className="relative h-80 w-full md:w-1/3">
+					{remainingImages.map((image, index) => (
+						<MotionDiv
+							key={image.id}
+							variants={cardVariant}
+							initial="closed"
+							animate="open"
+							transition={{
+								duration: 0.2,
+								ease: [0.25, 0.1, 0.25, 1],
+								delay: (index + 2) * 0.1,
+							}}
+							className="relative h-80 w-full md:w-1/3"
+						>
 							<Image
 								src={getStrapiMediaUrl(image.url)}
 								alt={image.alternativeText || ""}
@@ -97,7 +134,7 @@ export function ExhibitionComponent({
 								className="object-cover"
 								sizes="(max-width: 768px) 100vw, 33vw"
 							/>
-						</div>
+						</MotionDiv>
 					))}
 				</div>
 			)}

@@ -1,5 +1,5 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
-import { WorkList } from "@/src/features/works/list";
+import { WorkList } from "@/features/works/components/list";
 import { getQueryClient } from "@/src/libs/tanstack-query";
 import { workQueries } from "@/src/queries/work/queries";
 

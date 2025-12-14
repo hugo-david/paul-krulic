@@ -1,4 +1,4 @@
-import { Button, type ButtonProps } from "@/src/components/ui/button";
+import { Button, type ButtonProps } from "@/components/ui/button";
 import { useFormContext } from "..";
 
 export type ButtonTanstackProps = Omit<ButtonProps, "disabled"> & {

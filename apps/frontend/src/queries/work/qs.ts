@@ -43,4 +43,23 @@ export const workQs = {
 			{ encodeValuesOnly: true },
 		);
 	},
+
+	show: () => {
+		return qs.stringify(
+			{
+				populate: {
+					cover_image: {
+						fields: ["url", "alternativeText", "width", "height"],
+					},
+					section: {
+						populate: "*",
+					},
+					gallery: {
+						fields: ["url", "alternativeText", "width", "height"],
+					},
+				},
+			},
+			{ encodeValuesOnly: true },
+		);
+	},
 };

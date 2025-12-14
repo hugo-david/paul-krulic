@@ -1,59 +1,73 @@
 {
-	"kind": "collectionType",
-	"collectionName": "works",
-	"info": {
-		"singularName": "work",
-		"pluralName": "works",
-		"displayName": "Work"
-	},
-	"options": {
-		"draftAndPublish": true
-	},
-	"pluginOptions": {},
-	"attributes": {
-		"cover_image": {
-			"type": "media",
-			"multiple": false,
-			"required": true,
-			"allowedTypes": ["images", "files"]
-		},
-		"title": {
-			"type": "string",
-			"required": true
-		},
-		"date": {
-			"type": "string",
-			"maxLength": 12,
-			"required": true
-		},
-		"description": {
-			"type": "richtext",
-			"required": true
-		},
-		"type": {
-			"type": "enumeration",
-			"required": true,
-			"default": "sculptures",
-			"enum": ["sculptures", "paintings", "installation"]
-		},
-		"section": {
-			"type": "dynamiczone",
-			"components": ["section.text-only", "section.text-image"]
-		},
-		"gallery": {
-			"type": "media",
-			"multiple": true,
-			"required": false,
-			"allowedTypes": ["images", "files"]
-		},
-		"isPinned": {
-			"type": "boolean",
-			"required": true,
-			"default": false
-		},
-		"pinnedAt": {
-			"type": "datetime",
-			"required": false
-		}
-	}
+  "kind": "collectionType",
+  "collectionName": "works",
+  "info": {
+    "singularName": "work",
+    "pluralName": "works",
+    "displayName": "Work"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "cover_image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "date": {
+      "type": "string",
+      "maxLength": 12,
+      "required": true
+    },
+    "description": {
+      "type": "richtext",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "required": true,
+      "default": "sculptures",
+      "enum": [
+        "sculptures",
+        "paintings",
+        "installation"
+      ]
+    },
+    "section": {
+      "type": "dynamiczone",
+      "components": [
+        "section.text-only",
+        "section.text-image",
+        "section.pinned-section"
+      ]
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "isPinned": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "pinnedAt": {
+      "type": "datetime",
+      "required": false
+    }
+  }
 }

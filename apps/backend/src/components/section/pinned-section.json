@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_section_pinned_sections",
+  "info": {
+    "displayName": "Pinned Section",
+    "icon": "pin"
+  },
+  "options": {},
+  "attributes": {
+    "content": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "exhibition_url": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

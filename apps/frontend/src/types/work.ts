@@ -29,7 +29,10 @@ export type Work = {
 	gallery: StrapiImage[];
 };
 
-export type Section = TextSectionType | TextImageSectionType;
+export type Section =
+	| TextSectionType
+	| TextImageSectionType
+	| PinnedSectionType;
 
 export type TextSectionType = {
 	__component: "section.text-only";
@@ -45,4 +48,12 @@ export type TextImageSectionType = {
 	content: string;
 	image_position: "left" | "right";
 	image: StrapiImage;
+};
+
+export type PinnedSectionType = {
+	__component: "section.pinned-section";
+	id: number;
+	content: string;
+	exhibition_url: string;
+	image: StrapiImage | null;
 };

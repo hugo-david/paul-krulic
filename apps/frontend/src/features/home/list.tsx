@@ -95,7 +95,7 @@ export function HomeWorkList() {
 								ease: [0.25, 0.1, 0.25, 1],
 								layout: { duration: 0.3 },
 							}}
-							className="aspect-[16/9] w-full space-y-1"
+							className="aspect-[21/9] w-full space-y-1"
 						>
 							<Link href={`/works/${work.documentId}`} className="block h-full">
 								<Image

@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
 	/* config options here */
 	output: "standalone",
 	images: {
+		formats: ["image/webp"],
 		remotePatterns: [
 			{
 				protocol: "http",

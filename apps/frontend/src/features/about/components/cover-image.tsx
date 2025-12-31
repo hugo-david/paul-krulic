@@ -8,13 +8,12 @@ import { getStrapiMediaUrl } from "@/src/utils/strapi-media-url";
 export function AboutCoverImage() {
 	const { data: about } = useQuery(aboutQueries.list());
 	return (
-		<div className="md:-mr-6">
+		<div className="md:-mr-6 relative h-[66.67vh] w-full">
 			<Image
 				src={getStrapiMediaUrl(about?.data.cover_image.url)}
 				alt="Paul Krulic"
-				width={1200}
-				height={400}
-				className="h-auto w-full"
+				fill
+				className="object-cover"
 			/>
 		</div>
 	);

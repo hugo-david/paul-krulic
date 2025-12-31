@@ -11,7 +11,7 @@ export function WorkCoverImage({ workId }: { workId: string }) {
 	if (!work?.data) return null;
 
 	return (
-		<div className="-mx-3 md:-mr-6 relative h-[400px] w-auto md:ml-0 md:h-[500px]">
+		<div className="-mx-3 md:-mr-6 relative h-[66.67vh] w-auto md:ml-0">
 			<Image
 				src={getStrapiMediaUrl(work.data.cover_image.url)}
 				alt={work.data.title}

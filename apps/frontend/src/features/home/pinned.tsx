@@ -30,13 +30,14 @@ export default function PinnedWorks() {
 			className="md:-mr-6 space-y-3"
 		>
 			<Link href={`/works/${pinned.documentId}`}>
-				<Image
-					src={getStrapiMediaUrl(pinned.cover_image.url)}
-					alt="Paul Krulic"
-					width={1200}
-					height={400}
-					className="h-auto max-h-[500px] w-full object-cover"
-				/>
+				<div className="relative h-[60vh] w-full">
+					<Image
+						src={getStrapiMediaUrl(pinned.cover_image.url)}
+						alt="Paul Krulic"
+						fill
+						className="object-cover"
+					/>
+				</div>
 				<div className="flex gap-4 text-sm md:text-base">
 					<p className="text-primary-500 uppercase hover:underline">
 						{pinned.title}

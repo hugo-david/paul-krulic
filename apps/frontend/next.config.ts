@@ -13,7 +13,12 @@ const nextConfig: NextConfig = {
 			},
 			{
 				protocol: "https",
-				hostname: "methodical-duck-ca2f6d2bfe.media.strapiapp.com",
+				hostname: "staging.admin.paulkrulic.com",
+				pathname: "/**",
+			},
+			{
+				protocol: "https",
+				hostname: "admin.paulkrulic.com",
 				pathname: "/**",
 			},
 		],

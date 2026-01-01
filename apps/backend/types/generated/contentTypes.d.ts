@@ -446,9 +446,11 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    cv: Schema.Attribute.Media<'files'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::about.about'> &
       Schema.Attribute.Private;
+    portfolio: Schema.Attribute.Media<'files'>;
     publishedAt: Schema.Attribute.DateTime;
     section: Schema.Attribute.DynamicZone<
       ['section.text-only', 'section.text-image', 'section.text-biography']

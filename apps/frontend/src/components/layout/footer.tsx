@@ -8,14 +8,14 @@ export function Footer() {
 				<Tooltip.Trigger>
 					<p className="text-sm">Téléphone</p>
 				</Tooltip.Trigger>
-				<Tooltip.Content>06 38 93 26 66</Tooltip.Content>
+				<Tooltip.Content>06 43 52 48 74</Tooltip.Content>
 			</Tooltip>
 
 			<Tooltip>
 				<Tooltip.Trigger>
 					<p className="text-sm">E-mail</p>
 				</Tooltip.Trigger>
-				<Tooltip.Content>test@example.com</Tooltip.Content>
+				<Tooltip.Content>paul.krulic2a@gmail.com</Tooltip.Content>
 			</Tooltip>
 
 			<Link

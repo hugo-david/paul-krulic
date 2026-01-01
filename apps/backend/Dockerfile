@@ -5,6 +5,7 @@ ENV PATH="$PNPM_HOME:$PATH"
 ENV NODE_ENV=production
 WORKDIR /app
 RUN corepack enable
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
 FROM base AS prepare
 RUN apk update
@@ -20,21 +21,12 @@ RUN pnpm install --frozen-lockfile
 COPY --from=prepare /app/out/full/ .
 RUN pnpm dlx turbo run build --filter=@paul-krulic/backend
 
-# YOUR ARGS HERE
-
 FROM base AS runner
 RUN apk add --no-cache bash vips-dev
-COPY --from=builder --chown=node:node /app/node_modules ./node_modules
-COPY --from=builder --chown=node:node /app/apps/backend/node_modules ./apps/backend/node_modules
-COPY --from=builder --chown=node:node /app/apps/backend/dist ./apps/backend/dist
-COPY --from=builder --chown=node:node /app/apps/backend/config ./apps/backend/config
-COPY --from=builder --chown=node:node /app/apps/backend/database ./apps/backend/database
-COPY --from=builder --chown=node:node /app/apps/backend/public ./apps/backend/public
-COPY --from=builder --chown=node:node /app/apps/backend/favicon.png ./apps/backend/favicon.png
+COPY --from=builder --chown=node:node /app /app
 
-RUN chown -R node:node /app
 USER node
-
 EXPOSE 1337
 
-CMD ["node", "apps/backend/dist/server.js"]
+WORKDIR /app/apps/backend
+CMD ["pnpm", "run", "start"]

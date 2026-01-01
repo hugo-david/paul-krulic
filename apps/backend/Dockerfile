@@ -24,6 +24,9 @@ RUN pnpm dlx turbo run build --filter=@paul-krulic/backend
 FROM base AS runner
 RUN apk add --no-cache bash vips-dev
 COPY --from=builder --chown=node:node /app /app
+# ensure uploads folder exists + is writable
+RUN mkdir -p /app/apps/backend/public/uploads \
+  && chown -R node:node /app/apps/backend/public
 
 USER node
 EXPOSE 1337

@@ -3,13 +3,18 @@ import { Resend } from "resend";
 import { ContactEmailTemplate } from "@/src/features/contact/components/template-email";
 import { contactFormSchema } from "@/src/features/contact/utils/schema";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend() {
+	const key = process.env.RESEND_API_KEY;
+	if (!key) throw new Error("RESEND_API_KEY is missing");
+	return new Resend(key);
+}
 
 export async function POST(request: Request) {
 	try {
 		const body = await request.json();
-
 		const validatedData = contactFormSchema.parse(body);
+
+		const resend = getResend();
 
 		const { data, error } = await resend.emails.send({
 			from: "onboarding@resend.dev",
@@ -25,7 +30,8 @@ export async function POST(request: Request) {
 		}
 
 		return NextResponse.json({ data });
-	} catch (error) {
-		return NextResponse.json({ error }, { status: 500 });
+	} catch (err) {
+		const message = err instanceof Error ? err.message : "Unknown error";
+		return NextResponse.json({ error: message }, { status: 500 });
 	}
 }

@@ -1,4 +1,5 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { Suspense } from "react";
 import { HomeFilters } from "@/src/features/home/filters";
 import { HomeWorkList } from "@/src/features/home/list";
 import PinnedWorks from "@/src/features/home/pinned";
@@ -13,8 +14,10 @@ export default async function Home() {
 		<HydrationBoundary state={dehydrate(client)}>
 			<div className="flex flex-col gap-7 md:gap-14">
 				<PinnedWorks />
-				<HomeFilters />
-				<HomeWorkList />
+				<Suspense fallback={<div>Chargement...</div>}>
+					<HomeFilters />
+					<HomeWorkList />
+				</Suspense>
 			</div>
 		</HydrationBoundary>
 	);

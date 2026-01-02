@@ -38,8 +38,7 @@
       "type": "dynamiczone",
       "components": [
         "section.text-only",
-        "section.text-image",
-        "section.text-biography"
+        "section.text-image"
       ]
     }
   }

@@ -1,3 +1,4 @@
+import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { ShowWork } from "@/features/works/components/show";
 import { getQueryClient } from "@/libs/tanstack-query";
 import { workQueries } from "@/queries/work/queries";
@@ -12,5 +13,9 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
 	await client.prefetchQuery(workQueries.show({ workId }));
 
-	return <ShowWork workId={workId} />;
+	return (
+		<HydrationBoundary state={dehydrate(client)}>
+			<ShowWork workId={workId} />
+		</HydrationBoundary>
+	);
 }

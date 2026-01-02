@@ -2,7 +2,6 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { AboutSectionText } from "@/features/about/components/text";
-import { AboutSectionBiography } from "@/src/features/about/components/biography";
 import { AboutSectionTextImageLeft } from "@/src/features/about/components/text-image-left";
 import { AboutSectionTextImageRight } from "@/src/features/about/components/text-image-right";
 import { aboutQueries } from "@/src/queries/about-query";

@@ -1,45 +1,35 @@
 {
-  "kind": "singleType",
-  "collectionName": "abouts",
-  "info": {
-    "singularName": "about",
-    "pluralName": "abouts",
-    "displayName": "À propos"
-  },
-  "options": {
-    "draftAndPublish": true
-  },
-  "pluginOptions": {},
-  "attributes": {
-    "cover_image": {
-      "type": "media",
-      "multiple": false,
-      "required": true,
-      "allowedTypes": [
-        "images",
-        "files"
-      ]
-    },
-    "cv": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "files"
-      ]
-    },
-    "portfolio": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "files"
-      ]
-    },
-    "section": {
-      "type": "dynamiczone",
-      "components": [
-        "section.text-only",
-        "section.text-image"
-      ]
-    }
-  }
+	"kind": "singleType",
+	"collectionName": "abouts",
+	"info": {
+		"singularName": "about",
+		"pluralName": "abouts",
+		"displayName": "À propos"
+	},
+	"options": {
+		"draftAndPublish": true
+	},
+	"pluginOptions": {},
+	"attributes": {
+		"cover_image": {
+			"type": "media",
+			"multiple": false,
+			"required": true,
+			"allowedTypes": ["images", "files"]
+		},
+		"cv": {
+			"type": "media",
+			"multiple": false,
+			"allowedTypes": ["files"]
+		},
+		"portfolio": {
+			"type": "media",
+			"multiple": false,
+			"allowedTypes": ["files"]
+		},
+		"section": {
+			"type": "dynamiczone",
+			"components": ["section.text-only", "section.text-image"]
+		}
+	}
 }

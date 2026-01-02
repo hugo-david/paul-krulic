@@ -6,13 +6,11 @@ import { AboutSectionBiography } from "@/src/features/about/components/biography
 import { AboutSectionTextImageLeft } from "@/src/features/about/components/text-image-left";
 import { AboutSectionTextImageRight } from "@/src/features/about/components/text-image-right";
 import { aboutQueries } from "@/src/queries/about-query";
+import { CvPortfolio } from "./cv-portfolio";
 
 export function AboutPageSections() {
 	const { data: about } = useQuery(aboutQueries.list());
 
-	const biographySection = about?.data.section.filter(
-		(s) => s.__component === "section.text-biography",
-	);
 	const textSections = about?.data.section.filter(
 		(s) => s.__component === "section.text-only",
 	);
@@ -21,8 +19,10 @@ export function AboutPageSections() {
 	);
 
 	return (
-		<div className="space-y-28">
-			{biographySection && <AboutSectionBiography />}
+		<div className="space-y-20 md:mr-48">
+			<CvPortfolio />
+
+			<div className="border-s-stone-900 border-b" />
 
 			{textSections?.map((section) => (
 				<AboutSectionText key={section.id} section={section} />

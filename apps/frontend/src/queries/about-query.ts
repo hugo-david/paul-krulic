@@ -14,6 +14,8 @@ export const aboutQueries = {
 					section: {
 						populate: "*",
 					},
+					cv: { fields: ["url", "name", "mime"] },
+					portfolio: { fields: ["url", "name", "mime"] },
 				},
 			},
 			{ encodeValuesOnly: true },

@@ -13,11 +13,25 @@ export type AboutType = {
 			url: string;
 		};
 		section: Section[];
+		cv: {
+			id: number;
+			documentId: string;
+			url: string;
+			name: string;
+			mime: string;
+		} | null;
+		portfolio: {
+			id: number;
+			documentId: string;
+			url: string;
+			name: string;
+			mime: string;
+		} | null;
 	};
 };
 
 export type Section =
-	| TextSectionType<"section.text-only" | "section.text-biography">
+	| TextSectionType<"section.text-only">
 	| TextImageSectionType;
 
 export type TextSectionType<TComponent extends SectionComponentsEnum> = {

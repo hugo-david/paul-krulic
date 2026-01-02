@@ -54,6 +54,6 @@ export type PinnedSectionType = {
 	__component: "section.pinned-section";
 	id: number;
 	content: string;
-	exhibition_url: string;
+	exhibition_url: string | null;
 	image: StrapiImage | null;
 };

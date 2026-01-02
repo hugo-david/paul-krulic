@@ -31,12 +31,14 @@ export function WorkPinnedSection({ section }: { section: PinnedSectionType }) {
 						}}
 					/>
 					<div className="flex items-center gap-4">
-						<Link
-							href={section.exhibition_url}
-							className="inline-flex w-fit items-center border border-black px-6 py-3 font-medium text-sm"
-						>
-							Voir l'exposition
-						</Link>
+						{section.exhibition_url && (
+							<a
+								href={section.exhibition_url}
+								className="inline-flex w-fit items-center border border-black px-6 py-3 font-medium text-sm"
+							>
+								Voir l'exposition
+							</a>
+						)}
 
 						<Link href="/exhibitions">Voir toutes les expositions</Link>
 					</div>

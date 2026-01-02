@@ -34,7 +34,7 @@ export function WorkPinnedSection({ section }: { section: PinnedSectionType }) {
 						{section.exhibition_url && (
 							<a
 								href={section.exhibition_url}
-								className="inline-flex w-fit items-center border border-black px-6 py-3 font-medium text-sm"
+								className="inline-flex w-fit items-center border border-black px-6 py-3 font-medium text-sm hover:underline"
 							>
 								Voir l'exposition
 							</a>

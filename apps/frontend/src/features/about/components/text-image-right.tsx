@@ -9,7 +9,7 @@ export function AboutSectionTextImageRight({
 	section: TextImageSectionType;
 }) {
 	return (
-		<div className="flex justify-center">
+		<div className="flex justify-end">
 			<div className="flex max-w-3xl flex-col gap-10 md:flex-row">
 				<div className="flex flex-col space-y-6 md:w-1/2">
 					<h2 className="font-semibold text-xl">{section.title}</h2>

@@ -13,7 +13,7 @@ export function SubmitButton({ label, ...props }: ButtonTanstackProps) {
 			{(isSubmitting) => (
 				<Button
 					disabled={isSubmitting}
-					className="w-fit cursor-pointer border border-primary-500"
+					className="w-fit cursor-pointer border border-primary-500 hover:underline"
 					{...props}
 				>
 					{label}

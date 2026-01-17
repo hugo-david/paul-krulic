@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { Collapsible } from "@/components/ui/collapsible";
 import { Skeleton } from "@/components/ui/skeleton";
 import { exhibitionQueries } from "@/queries/exhibition-query";
@@ -14,6 +15,7 @@ const seeMoreLinkClassname =
 const itemLinkClassname = "text-secondary-500 text-xs hover:underline";
 
 export function SidebarIndex() {
+	const [openCollapsible, setOpenCollapsible] = useState<string | null>(null);
 	const { data: works, isPending: isWorkPending } = useQuery(
 		workQueries.menu(),
 	);
@@ -43,7 +45,13 @@ export function SidebarIndex() {
 				{isWorkPending ? (
 					<Skeleton className="h-4 w-full" />
 				) : (
-					<Collapsible className="w-full">
+					<Collapsible
+						className="w-full"
+						open={openCollapsible === "travaux"}
+						onOpenChange={(isOpen) =>
+							setOpenCollapsible(isOpen ? "travaux" : null)
+						}
+					>
 						<Collapsible.Trigger className="cursor-pointer font-medium uppercase">
 							Travaux
 						</Collapsible.Trigger>
@@ -67,7 +75,13 @@ export function SidebarIndex() {
 				{isTextPending ? (
 					<Skeleton className="h-4 w-full" />
 				) : (
-					<Collapsible className="w-full">
+					<Collapsible
+						className="w-full"
+						open={openCollapsible === "textes"}
+						onOpenChange={(isOpen) =>
+							setOpenCollapsible(isOpen ? "textes" : null)
+						}
+					>
 						<Collapsible.Trigger className="cursor-pointer font-medium uppercase">
 							Textes
 						</Collapsible.Trigger>
@@ -91,7 +105,13 @@ export function SidebarIndex() {
 				{isExhibitionPending ? (
 					<Skeleton className="h-6 w-full" />
 				) : (
-					<Collapsible className="w-full">
+					<Collapsible
+						className="w-full"
+						open={openCollapsible === "expositions"}
+						onOpenChange={(isOpen) =>
+							setOpenCollapsible(isOpen ? "expositions" : null)
+						}
+					>
 						<Collapsible.Trigger className="cursor-pointer font-medium uppercase">
 							Expositions
 						</Collapsible.Trigger>

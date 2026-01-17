@@ -59,20 +59,22 @@ export function HomeWorkList() {
 									ease: [0.25, 0.1, 0.25, 1],
 									layout: { duration: 0.3 },
 								}}
-								className="aspect-[16/9] w-full md:aspect-[4/3] md:w-[calc(50%-3.5rem)]"
+								className="w-full md:w-[calc(50%-3.5rem)]"
 							>
 								<Link
 									href={`/works/${work.documentId}`}
-									className="flex h-full flex-col gap-4"
+									className="group flex flex-col gap-4"
 								>
-									<Image
-										src={getStrapiMediaUrl(work.cover_image.url)}
-										alt={work.title}
-										width={work.cover_image.width}
-										height={work.cover_image.height}
-										className="h-full w-full object-cover"
-									/>
-									<p className="text-sm uppercase hover:underline md:text-base">
+									<div className="h-64 w-full overflow-hidden md:h-80">
+										<Image
+											src={getStrapiMediaUrl(work.cover_image.url)}
+											alt={work.title}
+											width={work.cover_image.width}
+											height={work.cover_image.height}
+											className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+										/>
+									</div>
+									<p className="text-sm uppercase group-hover:underline group-hover:underline-offset-3 md:text-base">
 										{work.title}
 										<br />
 										{work.date}
@@ -96,20 +98,22 @@ export function HomeWorkList() {
 								ease: [0.25, 0.1, 0.25, 1],
 								layout: { duration: 0.3 },
 							}}
-							className="aspect-[21/9] w-full"
+							className="w-full"
 						>
 							<Link
 								href={`/works/${work.documentId}`}
-								className="flex h-full flex-col gap-4"
+								className="group flex flex-col gap-4"
 							>
-								<Image
-									src={getStrapiMediaUrl(work.cover_image.url)}
-									alt={work.title}
-									width={work.cover_image.width}
-									height={work.cover_image.height}
-									className="h-full w-full object-cover"
-								/>
-								<p className="text-sm uppercase hover:underline md:text-base">
+								<div className="w-full overflow-hidden">
+									<Image
+										src={getStrapiMediaUrl(work.cover_image.url)}
+										alt={work.title}
+										width={work.cover_image.width}
+										height={work.cover_image.height}
+										className="h-auto w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+									/>
+								</div>
+								<p className="text-sm uppercase group-hover:underline group-hover:underline-offset-3 md:text-base">
 									{work.title}
 									<br />
 									{work.date}

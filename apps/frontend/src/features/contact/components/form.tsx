@@ -79,15 +79,20 @@ export function ContactForm() {
 			{isPending ? (
 				<Skeleton className="flex-1" />
 			) : (
-				<div className="hidden flex-1 md:flex">
+				<a
+					href="https://www.instagram.com/paulkrulic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+					target="_blank"
+					rel="noopener noreferrer"
+					className="hidden flex-1 overflow-hidden md:flex"
+				>
 					<Image
 						src={getStrapiMediaUrl(contact?.data.right_image.url)}
 						alt={contact?.data.right_image.name || "Contact Image"}
 						width={700}
 						height={900}
-						className="h-full w-full object-cover"
+						className="h-full w-full object-cover transition-transform duration-300 ease-out hover:scale-105"
 					/>
-				</div>
+				</a>
 			)}
 		</div>
 	);

@@ -9,7 +9,7 @@ type ExhibitionCardProps = {
 
 export function ExhibitionCard({ exhibition }: ExhibitionCardProps) {
 	return (
-		<div className="flex w-full flex-col gap-2 md:w-80">
+		<div className="flex w-full flex-col gap-5 hover:underline hover:underline-offset-3 md:w-80">
 			{exhibition.main_picture && (
 				<Link href={`/exhibitions/${exhibition.documentId}`}>
 					<div className="relative aspect-[4/3] w-full overflow-hidden">
@@ -25,7 +25,6 @@ export function ExhibitionCard({ exhibition }: ExhibitionCardProps) {
 			)}
 			<Link href={`/texts/${exhibition.documentId}`} className="space-y-1.5">
 				<h2 className="font-semibold text-primary-500">{exhibition.title}</h2>
-				<p className="text-primary-500 text-sm">{exhibition.description}</p>
 			</Link>
 		</div>
 	);

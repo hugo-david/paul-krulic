@@ -10,10 +10,7 @@ type WorkCardProps = {
 export function WorkCard({ work }: WorkCardProps) {
 	return (
 		<div className="flex w-full flex-col gap-2 md:w-80">
-			<Link
-				href={`/works/${work.documentId}`}
-				className="flex flex-col justify-center"
-			>
+			<Link href={`/works/${work.documentId}`} className="flex flex-col gap-4">
 				<div className="relative aspect-[4/3] w-full overflow-hidden">
 					<Image
 						src={getStrapiMediaUrl(work.cover_image.url)}
@@ -23,8 +20,10 @@ export function WorkCard({ work }: WorkCardProps) {
 						className="object-cover object-center transition-transform duration-300 hover:scale-105"
 					/>
 				</div>
-				<h2 className="font-semibold text-primary-500">{work.title}</h2>
-				<p className="text-primary-500">{work.date}</p>
+				<div>
+					<h2 className="font-semibold text-primary-500">{work.title}</h2>
+					<p className="text-primary-500">{work.date}</p>
+				</div>
 			</Link>
 		</div>
 	);

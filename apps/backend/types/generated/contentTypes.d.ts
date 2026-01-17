@@ -453,7 +453,7 @@ export interface ApiAboutAbout extends Struct.SingleTypeSchema {
     portfolio: Schema.Attribute.Media<'files'>;
     publishedAt: Schema.Attribute.DateTime;
     section: Schema.Attribute.DynamicZone<
-      ['section.text-only', 'section.text-image']
+      ['section.text-only', 'section.text-image', 'section.text-biography']
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

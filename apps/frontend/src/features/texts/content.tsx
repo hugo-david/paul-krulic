@@ -20,7 +20,7 @@ export function TextContent({ textId }: TextContentProps) {
 				<TextHeaderPendingCard />
 			) : (
 				<div
-					className="markdown-content whitespace-pre-wrap text-justify text-sm xl:max-w-4xl"
+					className="markdown-content whitespace-pre-wrap text-sm xl:max-w-4xl"
 					dangerouslySetInnerHTML={{
 						__html: processor.processSync(text?.data.content || ""),
 					}}

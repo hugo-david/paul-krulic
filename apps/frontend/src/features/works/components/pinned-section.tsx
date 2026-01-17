@@ -15,13 +15,15 @@ export function WorkPinnedSection({ section }: { section: PinnedSectionType }) {
 			<div
 				className={cn(
 					"flex flex-col gap-8",
-					hasImage ? "md:flex-row md:items-start md:gap-20" : "",
+					hasImage
+						? "md:flex-row md:items-center md:justify-center md:gap-24"
+						: "",
 				)}
 			>
 				<div
 					className={cn(
 						"flex flex-col space-y-6",
-						hasImage ? "md:flex-1" : "w-full",
+						hasImage ? "md:w-1/2" : "w-full",
 					)}
 				>
 					<div
@@ -34,25 +36,26 @@ export function WorkPinnedSection({ section }: { section: PinnedSectionType }) {
 						{section.exhibition_url && (
 							<a
 								href={section.exhibition_url}
-								className="inline-flex w-fit items-center border border-black px-6 py-3 font-medium text-sm hover:underline"
+								className="inline-flex w-fit items-center border border-black px-6 py-3 font-medium text-sm hover:underline hover:underline-offset-3"
 							>
 								Voir l'exposition
 							</a>
 						)}
 
-						<Link href="/exhibitions">Voir toutes les expositions</Link>
+						<Link href="/exhibitions" className="underline underline-offset-3">
+							Voir toutes les expositions
+						</Link>
 					</div>
 				</div>
 
-				{/* Image à droite si disponible - carré d'environ 1/3 de la largeur */}
 				{hasImage && section.image && (
-					<div className="flex items-start justify-center md:shrink-0">
+					<div className="md:w-1/2">
 						<Image
 							src={getStrapiMediaUrl(section.image.url)}
 							alt={section.image.alternativeText || "Exhibition"}
-							width={320}
-							height={320}
-							className="aspect-square w-80 object-cover md:w-80 lg:w-96"
+							width={section.image.width}
+							height={section.image.height}
+							className="h-64 w-64 object-cover"
 						/>
 					</div>
 				)}

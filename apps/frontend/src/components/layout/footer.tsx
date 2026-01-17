@@ -49,9 +49,23 @@ export function Footer() {
 				Instagram
 			</Link>
 
-			<p className="text-sm">Webdesign : Pauline Noël</p>
+			<Link
+				href="https://paulinenoel.fr"
+				target="_blank"
+				rel="noopener noreferrer"
+				className="text-sm hover:cursor-pointer hover:underline"
+			>
+				Webdesign : Pauline Noël
+			</Link>
 
-			<p className="text-sm">Développement : Hugo DAVID</p>
+			<Link
+				href="https://www.linkedin.com/in/hugo-david4"
+				target="_blank"
+				rel="noopener noreferrer"
+				className="text-sm hover:cursor-pointer hover:underline"
+			>
+				Développement : Hugo DAVID
+			</Link>
 		</footer>
 	);
 }

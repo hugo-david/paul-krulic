@@ -27,6 +27,7 @@ export function WorkGallery({ workId }: { workId: string }) {
 			</h2>
 
 			<Carousel
+				opts={{ loop: true }}
 				setApi={(api) => {
 					if (api) {
 						setCount(api.scrollSnapList().length);
@@ -41,13 +42,13 @@ export function WorkGallery({ workId }: { workId: string }) {
 				<CarouselContent>
 					{work.data.gallery.map((image) => (
 						<CarouselItem key={image.id}>
-							<div className="flex items-center justify-center">
+							<div className="flex h-[600px] items-center justify-center">
 								<Image
 									src={getStrapiMediaUrl(image.url)}
 									alt={image.alternativeText || work.data.title}
 									width={image.width}
 									height={image.height}
-									className="max-h-[600px] w-auto object-contain"
+									className="max-h-full w-auto object-contain"
 								/>
 							</div>
 						</CarouselItem>
@@ -55,11 +56,11 @@ export function WorkGallery({ workId }: { workId: string }) {
 				</CarouselContent>
 
 				<div className="mt-4 flex items-center justify-center gap-4">
-					<CarouselPrevious className="static h-auto w-auto translate-x-0 translate-y-0 border-0 bg-transparent p-0 hover:bg-transparent" />
-					<div className="text-center text-sm">
-						{current} / {count}
+					<CarouselPrevious className="static h-auto w-auto translate-x-0 translate-y-0 border-0 bg-transparent p-0 text-gray-400 hover:bg-transparent hover:text-black" />
+					<div className="text-center text-gray-400 text-sm">
+						<span className="text-black">{current}</span> / {count}
 					</div>
-					<CarouselNext className="static h-auto w-auto translate-x-0 translate-y-0 border-0 bg-transparent p-0 hover:bg-transparent" />
+					<CarouselNext className="static h-auto w-auto translate-x-0 translate-y-0 border-0 bg-transparent p-0 text-gray-400 hover:bg-transparent hover:text-black" />
 				</div>
 			</Carousel>
 		</div>

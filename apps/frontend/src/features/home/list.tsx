@@ -59,11 +59,11 @@ export function HomeWorkList() {
 									ease: [0.25, 0.1, 0.25, 1],
 									layout: { duration: 0.3 },
 								}}
-								className="aspect-[16/9] w-full space-y-1 md:aspect-[4/3] md:w-[calc(50%-3.5rem)]"
+								className="aspect-[16/9] w-full md:aspect-[4/3] md:w-[calc(50%-3.5rem)]"
 							>
 								<Link
 									href={`/works/${work.documentId}`}
-									className="block h-full"
+									className="flex h-full flex-col gap-4"
 								>
 									<Image
 										src={getStrapiMediaUrl(work.cover_image.url)}
@@ -72,10 +72,9 @@ export function HomeWorkList() {
 										height={work.cover_image.height}
 										className="h-full w-full object-cover"
 									/>
-									<div className="text-sm hover:underline md:text-base">
-										<p>{work.title}</p>
-										<p>{work.date}</p>
-									</div>
+									<p className="text-sm uppercase hover:underline md:text-base">
+										{work.title}, {work.date}
+									</p>
 								</Link>
 							</MotionDiv>
 						);
@@ -95,9 +94,12 @@ export function HomeWorkList() {
 								ease: [0.25, 0.1, 0.25, 1],
 								layout: { duration: 0.3 },
 							}}
-							className="aspect-[21/9] w-full space-y-1"
+							className="aspect-[21/9] w-full"
 						>
-							<Link href={`/works/${work.documentId}`} className="block h-full">
+							<Link
+								href={`/works/${work.documentId}`}
+								className="flex h-full flex-col gap-4"
+							>
 								<Image
 									src={getStrapiMediaUrl(work.cover_image.url)}
 									alt={work.title}
@@ -105,10 +107,9 @@ export function HomeWorkList() {
 									height={work.cover_image.height}
 									className="h-full w-full object-cover"
 								/>
-								<div className="text-sm hover:underline md:text-base">
-									<p>{work.title}</p>
-									<p>{work.date}</p>
-								</div>
+								<p className="text-sm uppercase hover:underline md:text-base">
+									{work.title}, {work.date}
+								</p>
 							</Link>
 						</MotionDiv>
 					);

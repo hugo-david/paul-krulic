@@ -29,7 +29,10 @@ export default function PinnedWorks() {
 			}}
 			className="md:-mr-6 space-y-3"
 		>
-			<Link href={`/works/${pinned.documentId}`}>
+			<Link
+				href={`/works/${pinned.documentId}`}
+				className="flex flex-col gap-4"
+			>
 				<div className="relative h-[60vh] w-full">
 					<Image
 						src={getStrapiMediaUrl(pinned.cover_image.url)}
@@ -38,14 +41,10 @@ export default function PinnedWorks() {
 						className="object-cover"
 					/>
 				</div>
-				<div className="flex gap-4 text-sm md:text-base">
-					<p className="text-primary-500 uppercase hover:underline">
-						{pinned.title}
-					</p>
-					<p className="text-primary-500 uppercase hover:underline">
-						{pinned.date}
-					</p>
-				</div>
+
+				<p className="text-primary-500 text-sm uppercase hover:underline md:text-base">
+					{pinned.title}, {pinned.date}
+				</p>
 			</Link>
 		</MotionDiv>
 	);

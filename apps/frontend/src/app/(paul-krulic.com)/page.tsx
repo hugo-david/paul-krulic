@@ -14,7 +14,7 @@ export default async function Home() {
 		<HydrationBoundary state={dehydrate(client)}>
 			<div className="flex flex-col gap-7 md:gap-14">
 				<PinnedWorks />
-				<Suspense fallback={<div>Chargement...</div>}>
+				<Suspense fallback={<div>Chargement..</div>}>
 					<HomeFilters />
 					<HomeWorkList />
 				</Suspense>

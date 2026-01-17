@@ -18,11 +18,11 @@ export function TextHeader({ textId }: TextHeaderProps) {
 			{isPending ? (
 				<TextHeaderPendingCard />
 			) : (
-				<div className="w-full space-y-3 md:w-2/3">
-					<h1 className="font-semibold text-xl uppercase">
+				<div className="mx-auto w-full space-y-3 xl:max-w-3xl">
+					<h1 className="max-w-xl font-semibold text-2xl uppercase">
 						{text?.data.title}
 					</h1>
-					<h2>{text?.data.description}</h2>
+					<h2 className="max-w-xl">{text?.data.description}</h2>
 				</div>
 			)}
 		</>

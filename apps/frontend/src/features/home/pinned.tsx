@@ -31,19 +31,21 @@ export default function PinnedWorks() {
 		>
 			<Link
 				href={`/works/${pinned.documentId}`}
-				className="flex flex-col gap-4"
+				className="group flex flex-col gap-4"
 			>
-				<div className="relative h-[60vh] w-full">
+				<div className="relative h-[60vh] w-full overflow-hidden">
 					<Image
 						src={getStrapiMediaUrl(pinned.cover_image.url)}
 						alt="Paul Krulic"
 						fill
-						className="object-cover"
+						className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
 					/>
 				</div>
 
-				<p className="text-primary-500 text-sm uppercase hover:underline md:text-base">
-					{pinned.title}, {pinned.date}
+				<p className="text-primary-500 text-sm uppercase group-hover:underline group-hover:underline-offset-3 md:text-base">
+					{pinned.title}
+					<br />
+					{pinned.date}
 				</p>
 			</Link>
 		</MotionDiv>

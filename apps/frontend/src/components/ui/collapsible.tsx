@@ -28,18 +28,18 @@ function CollapsibleTrigger(
 function CollapsibleContent(
 	props: PropsWithChildren<BaseUICollapsible.Panel.Props>,
 ) {
-	const { className, ...otherProps } = props;
+	const { className, children, ...otherProps } = props;
 	return (
 		<BaseUICollapsible.Panel
 			className={cn(
-				"mt-2 flex h-[var(--collapsible-panel-height)] flex-col gap-1 overflow-hidden transition-all duration-250 ease-in-out",
-				"data-[ending-style]:h-0 data-[starting-style]:h-0",
-				"data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
-				"data-[ending-style]:translate-y-[-10px] data-[starting-style]:translate-y-[-10px]",
+				"flex h-[var(--collapsible-panel-height)] flex-col overflow-hidden pt-2 transition-all duration-300 ease-out",
+				"data-[ending-style]:h-0 data-[starting-style]:h-0 data-[ending-style]:pt-0 data-[starting-style]:pt-0 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
 				className,
 			)}
 			{...otherProps}
-		/>
+		>
+			<div className="flex flex-col gap-1">{children}</div>
+		</BaseUICollapsible.Panel>
 	);
 }
 

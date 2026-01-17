@@ -73,7 +73,9 @@ export function HomeWorkList() {
 										className="h-full w-full object-cover"
 									/>
 									<p className="text-sm uppercase hover:underline md:text-base">
-										{work.title}, {work.date}
+										{work.title}
+										<br />
+										{work.date}
 									</p>
 								</Link>
 							</MotionDiv>
@@ -108,7 +110,9 @@ export function HomeWorkList() {
 									className="h-full w-full object-cover"
 								/>
 								<p className="text-sm uppercase hover:underline md:text-base">
-									{work.title}, {work.date}
+									{work.title}
+									<br />
+									{work.date}
 								</p>
 							</Link>
 						</MotionDiv>

@@ -14,7 +14,7 @@ export function AboutSectionText({ section }: AboutSectionTextProps) {
 				{section.title || "Biographie"}
 			</h2>
 			<p
-				className="markdown-content whitespace-pre-wrap text-justify text-sm"
+				className="markdown-content whitespace-pre-wrap text-sm"
 				dangerouslySetInnerHTML={{
 					__html: processor.processSync(section.content || ""),
 				}}

@@ -46,7 +46,7 @@ export function WorkSectionTextImageLeft({
 					<h2 className="font-semibold text-lg md:text-xl">{section.title}</h2>
 				)}
 				<div
-					className="markdown-content whitespace-pre-wrap text-justify text-sm"
+					className="markdown-content whitespace-pre-wrap text-sm"
 					dangerouslySetInnerHTML={{
 						__html: processor.processSync(section.content || ""),
 					}}

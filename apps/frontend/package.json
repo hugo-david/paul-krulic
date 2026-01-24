@@ -33,7 +33,7 @@
 		"remark-highlight": "^0.1.1",
 		"remark-parse": "^11.0.0",
 		"remark-rehype": "^11.1.2",
-		"resend": "^6.4.2",
+		"resend": "^6.6.0",
 		"sonner": "^2.0.7",
 		"tailwind-merge": "^3.4.0",
 		"unified": "^11.0.5",

@@ -1,0 +1,21 @@
+{
+	"collectionName": "components_section_text_biographies",
+	"info": {
+		"displayName": "Text Biography",
+		"icon": "user"
+	},
+	"options": {},
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Biographie",
+			"required": true,
+			"unique": true
+		},
+		"content": {
+			"type": "richtext",
+			"required": true
+		}
+	},
+	"config": {}
+}

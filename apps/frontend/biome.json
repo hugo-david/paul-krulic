@@ -1,14 +1,29 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
-  "root": false,
-  "extends": "//",
-  "formatter": {
-    "enabled": false
-  },
-"linter": {
-  "domains": {
+	"$schema": "https://biomejs.dev/schemas/2.3.7/schema.json",
+	"root": false,
+	"extends": "//",
+	"formatter": {
+		"enabled": true
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"linter": {
+		"domains": {
 			"react": "recommended",
 			"next": "recommended"
+		},
+		"rules": {
+			"security": {
+				"noDangerouslySetInnerHtml": "off"
+			},
+			"correctness": {
+				"noChildrenProp": {
+					"level": "off"
+				}
+			}
 		}
-}
+	}
 }

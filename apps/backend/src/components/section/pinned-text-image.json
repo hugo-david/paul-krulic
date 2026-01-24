@@ -1,0 +1,21 @@
+{
+	"collectionName": "components_section_pinned_text_images",
+	"info": {
+		"displayName": "Pinned Text Image",
+		"icon": "pin"
+	},
+	"options": {},
+	"attributes": {
+		"content": {
+			"type": "text",
+			"required": true
+		},
+		"image": {
+			"type": "media",
+			"multiple": false,
+			"required": true,
+			"allowedTypes": ["images"]
+		}
+	},
+	"config": {}
+}

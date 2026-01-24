@@ -1,0 +1,30 @@
+{
+	"collectionName": "components_section_text_images",
+	"info": {
+		"displayName": "Text Image",
+		"icon": "picture"
+	},
+	"options": {},
+	"attributes": {
+		"title": {
+			"type": "string",
+			"required": false
+		},
+		"content": {
+			"type": "richtext",
+			"required": true
+		},
+		"image": {
+			"type": "media",
+			"multiple": false,
+			"required": true,
+			"allowedTypes": ["images", "files"]
+		},
+		"image_position": {
+			"type": "enumeration",
+			"required": true,
+			"enum": ["right", "left"]
+		}
+	},
+	"config": {}
+}

@@ -1,0 +1,7 @@
+@theme {
+	/* #060609 */
+	--color-primary-500: oklch(0.124 0.008 285.17);
+
+	/* #707070 */
+	--color-secondary-500: oklch(0.5452 0 0);
+}

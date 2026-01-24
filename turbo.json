@@ -5,12 +5,18 @@
 		"build": {
 			"dependsOn": ["^build"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
-			"outputs": [".next/**", "!.next/cache/**"]
+			"outputs": [".next/**", "!.next/cache/**"],
+			"env": ["RESEND_API_KEY", "STRAPI_API_URL", "STRAPI_API_TOKEN"]
 		},
 		"check-types": {
 			"dependsOn": ["^check-types"]
 		},
 		"dev": {
+			"cache": false,
+			"persistent": true,
+			"with": ["@paul-krulic/backend#docker-compose"]
+		},
+		"docker-compose": {
 			"cache": false,
 			"persistent": true
 		}

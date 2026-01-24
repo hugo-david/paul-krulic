@@ -21,14 +21,14 @@
 		"@strapi/strapi": "5.31.0",
 		"pg": "8.8.0",
 		"react": "^18",
-		"react-dom": "^18",
+		"react-dom": "^19",
 		"react-router-dom": "^6.0.0",
 		"strapi-plugin-webp-converter": "^1.0.4",
 		"styled-components": "^6.0.0"
 	},
 	"devDependencies": {
 		"@types/react": "^18",
-		"@types/react-dom": "^18"
+		"@types/react-dom": "^19"
 	},
 	"strapi": {
 		"uuid": "0216d7c3-c847-4215-999b-c9ede57e2a5b",

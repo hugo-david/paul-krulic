@@ -9,6 +9,17 @@ function getResend() {
 	return new Resend(key);
 }
 
+function getEmailInfo() {
+	const from = process.env.EMAIL_FROM;
+	const to = process.env.EMAIL_TO;
+
+	if (!from || !to) {
+		throw new Error("EMAIL_FROM or EMAIL_TO is missing");
+	}
+
+	return { from, to };
+}
+
 export async function POST(request: Request) {
 	try {
 		const body = await request.json();
@@ -16,9 +27,11 @@ export async function POST(request: Request) {
 
 		const resend = getResend();
 
+		const { from, to } = getEmailInfo();
+
 		const { data, error } = await resend.emails.send({
-			from: "onboarding@resend.dev",
-			to: ["hugodvd22@gmail.com"],
+			from: `Paul Krulic <${from}>`,
+			to: [to],
 			replyTo: validatedData.email,
 			subject: "Nouveau message via paul-krulic.com",
 			text: `Nom: ${validatedData.full_name}\nEmail: ${validatedData.email}\nTéléphone: ${validatedData.phone}\nMessage: ${validatedData.message}`,

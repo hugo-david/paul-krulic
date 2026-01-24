@@ -16,7 +16,7 @@
 		"docker-compose": "docker compose up"
 	},
 	"dependencies": {
-		"@strapi/plugin-cloud": "5.31.0",
+		"@strapi/plugin-cloud": "5.33.4",
 		"@strapi/plugin-users-permissions": "5.31.0",
 		"@strapi/strapi": "5.31.0",
 		"pg": "8.8.0",

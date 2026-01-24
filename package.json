@@ -9,7 +9,7 @@
 		"biome:fix": "biome check --fix"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.3.7",
+		"@biomejs/biome": "2.3.12",
 		"turbo": "^2.7.5",
 		"typescript": "^5.9.2",
 		"@types/node": "^22"
